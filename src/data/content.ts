@@ -46,6 +46,62 @@ function fillOfferList(current: unknown[], fallback: unknown[]): unknown[] {
   return merged
 }
 
+function teacherName(person: unknown): string {
+  if (!person || typeof person !== "object" || Array.isArray(person)) return ""
+  const name = (person as { name?: unknown }).name
+  return typeof name === "string" ? name.trim() : ""
+}
+
+function teacherImage(person: unknown): string {
+  if (!person || typeof person !== "object" || Array.isArray(person)) return ""
+  const image = (person as { image?: unknown }).image
+  return typeof image === "string" ? image.trim() : ""
+}
+
+function isPlaceholderTeacherName(name: string): boolean {
+  return /^(underviser|teacher)\s+\d+$/iu.test(name)
+}
+
+function repoTeachersArePublishable(people: unknown): people is unknown[] {
+  return (
+    Array.isArray(people) &&
+    people.length > 0 &&
+    people.every((person) => {
+      const name = teacherName(person)
+      return name !== "" && !isPlaceholderTeacherName(name) && teacherImage(person) !== ""
+    })
+  )
+}
+
+function productionTeachersNeedRepo(people: unknown): boolean {
+  if (!Array.isArray(people) || people.length === 0) return true
+  return people.some((person) => {
+    const name = teacherName(person)
+    return name === "" || isPlaceholderTeacherName(name) || teacherImage(person) === ""
+  })
+}
+
+function preferRepoTeachers<T>(current: T, fallback: T): T {
+  if (!current || typeof current !== "object" || Array.isArray(current)) return current
+  if (!fallback || typeof fallback !== "object" || Array.isArray(fallback)) return current
+  const currentRecord = current as Record<string, unknown>
+  const fallbackRecord = fallback as Record<string, unknown>
+  const currentTeachers = currentRecord.teachers
+  const fallbackTeachers = fallbackRecord.teachers
+  if (!currentTeachers || typeof currentTeachers !== "object" || Array.isArray(currentTeachers)) return current
+  if (!fallbackTeachers || typeof fallbackTeachers !== "object" || Array.isArray(fallbackTeachers)) return current
+  const repoPeople = (fallbackTeachers as { people?: unknown }).people
+  const currentPeople = (currentTeachers as { people?: unknown }).people
+  if (!repoTeachersArePublishable(repoPeople) || !productionTeachersNeedRepo(currentPeople)) return current
+  return {
+    ...currentRecord,
+    teachers: {
+      ...(currentTeachers as Record<string, unknown>),
+      people: repoPeople,
+    },
+  } as T
+}
+
 export function fillMissingContent<T>(current: T, fallback: T): T {
   if (Array.isArray(current) && Array.isArray(fallback)) {
     if (isOfferList(current, fallback)) {
@@ -73,7 +129,7 @@ export function fillMissingContent<T>(current: T, fallback: T): T {
     if (!(key in next)) next[key] = value
     else next[key] = fillMissingContent(next[key], value)
   }
-  return next as T
+  return preferRepoTeachers(next as T, fallback)
 }
 
 export function isSiteContent(value: unknown): value is SiteContent {

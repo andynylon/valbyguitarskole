@@ -105,7 +105,78 @@ function content_fill_missing(array $content): array
         return $content;
     }
 
-    return content_fill_missing_keys($content, $defaults);
+    return content_use_repo_teachers(content_fill_missing_keys($content, $defaults), $defaults);
+}
+
+function content_teacher_name(array $person): string
+{
+    $name = $person['name'] ?? '';
+
+    return is_string($name) ? trim($name) : '';
+}
+
+function content_teacher_image(array $person): string
+{
+    $image = $person['image'] ?? '';
+
+    return is_string($image) ? trim($image) : '';
+}
+
+function content_is_placeholder_teacher(string $name): bool
+{
+    return preg_match('/^(underviser|teacher)\s+\d+$/iu', $name) === 1;
+}
+
+function content_repo_teachers_publishable(mixed $people): bool
+{
+    if (!is_array($people) || $people === [] || !array_is_list($people)) {
+        return false;
+    }
+    foreach ($people as $person) {
+        if (!is_array($person) || array_is_list($person)) {
+            return false;
+        }
+        $name = content_teacher_name($person);
+        if ($name === '' || content_is_placeholder_teacher($name) || content_teacher_image($person) === '') {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+function content_production_teachers_need_repo(mixed $people): bool
+{
+    if (!is_array($people) || $people === [] || !array_is_list($people)) {
+        return true;
+    }
+    foreach ($people as $person) {
+        if (!is_array($person) || array_is_list($person)) {
+            return true;
+        }
+        $name = content_teacher_name($person);
+        if ($name === '' || content_is_placeholder_teacher($name) || content_teacher_image($person) === '') {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function content_use_repo_teachers(array $content, array $defaults): array
+{
+    $repoPeople = $defaults['teachers']['people'] ?? null;
+    $currentPeople = $content['teachers']['people'] ?? null;
+    if (!content_repo_teachers_publishable($repoPeople) || !content_production_teachers_need_repo($currentPeople)) {
+        return $content;
+    }
+    if (!isset($content['teachers']) || !is_array($content['teachers']) || array_is_list($content['teachers'])) {
+        return $content;
+    }
+
+    $content['teachers']['people'] = $repoPeople;
+
+    return $content;
 }
 
 function content_offer_tone(mixed $item): ?string
