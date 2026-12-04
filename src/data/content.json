@@ -359,8 +359,8 @@
       "en": "A gift card that keeps on playing"
     },
     "text": {
-      "da": "Vælg 1, 5, 10 eller 20 lektioner. Du betaler med MobilePay eller bankoverførsel, og vi sender gavekortet, når betalingen er gået ind.",
-      "en": "Choose 1, 5, 10 or 20 lessons. Pay by MobilePay or bank transfer, and we send the gift card once the payment has arrived."
+      "da": "Vælg 5, 10 eller en sæson på 20 lektioner. Du betaler med MobilePay eller bankoverførsel, og vi sender gavekortet, når betalingen er gået ind.",
+      "en": "Choose 5, 10 or a season of 20 lessons. Pay by MobilePay or bank transfer, and we send the gift card once the payment has arrived."
     },
     "button": {
       "da": "Køb gavekort",
@@ -413,31 +413,6 @@
       "en": "You cannot choose a specific teacher. Experienced students can try different teachers along the way and find new inspiration."
     },
     "people": [
-      {
-        "name": "David Klinke Jørgensen",
-        "image": "/teachers/david-klinke-jorgensen.jpg",
-        "video": "",
-        "instrument": {
-          "da": "Elguitar, akustisk guitar, lapsteel, Pedal steel",
-          "en": "Electric guitar, acoustic guitar, lapsteel, Pedal steel"
-        },
-        "text": {
-          "da": "David brænder for guitaren og for at hjælpe elever med at udvikle deres musikalitet, teknik og spilleglæde. Undervisningen tager udgangspunkt i elevens niveau, interesser og ambitioner.",
-          "en": "A short introduction goes here."
-        },
-        "education": {
-          "da": "The Institute of Contemporary Music Performance, London",
-          "en": "The Institute of Contemporary Music Performance, London"
-        },
-        "teaching": {
-          "da": "Individuel undervisning med fokus på musikalitet, teknik og spilleglæde.",
-          "en": "Individual lessons focused on musicality, technique and the joy of playing."
-        },
-        "artists": {
-          "da": "George Ezra, Silas Bjerregård",
-          "en": "The list of artists goes here."
-        }
-      },
       {
         "name": "Emil Brun Madsen",
         "image": "/teachers/emil-brun-madsen.jpg",
@@ -512,6 +487,90 @@
           "da": "Jacob Fischer Gypsy Trio, A Little Human!, Madame Machine, Mo Hippa Section, Hot Club de Pai, Kraftdyr",
           "en": "Jacob Fischer Gypsy Trio, A Little Human!, Madame Machine, Mo Hippa Section, Hot Club de Pai, Kraftdyr"
         }
+      },
+      {
+        "name": "David Klinke Jørgensen",
+        "image": "/teachers/david-klinke-jorgensen.jpg",
+        "video": "",
+        "instrument": {
+          "da": "Elguitar, akustisk guitar, lapsteel, Pedal steel",
+          "en": "Electric guitar, acoustic guitar, lapsteel, Pedal steel"
+        },
+        "text": {
+          "da": "David brænder for guitaren og for at hjælpe elever med at udvikle deres musikalitet, teknik og spilleglæde. Undervisningen tager udgangspunkt i elevens niveau, interesser og ambitioner.",
+          "en": "A short introduction goes here."
+        },
+        "education": {
+          "da": "The Institute of Contemporary Music Performance, London",
+          "en": "The Institute of Contemporary Music Performance, London"
+        },
+        "teaching": {
+          "da": "Individuel undervisning med fokus på musikalitet, teknik og spilleglæde.",
+          "en": "Individual lessons focused on musicality, technique and the joy of playing."
+        },
+        "artists": {
+          "da": "George Ezra, Silas Bjerregård",
+          "en": "The list of artists goes here."
+        }
+      }
+    ]
+  },
+  "reviews": {
+    "eyebrow": {
+      "da": "Anbefalinger",
+      "en": "Recommendations"
+    },
+    "titleLine1": {
+      "da": "Korte anbefalinger.",
+      "en": "Short recommendations."
+    },
+    "titleLine2": {
+      "da": "Fra undervisningen.",
+      "en": "From the lessons."
+    },
+    "starsAria": {
+      "da": "5 ud af 5",
+      "en": "5 out of 5"
+    },
+    "entries": [
+      {
+        "name": "Emil Brun Madsen",
+        "reviewer": "Sylvester E.",
+        "quote": {
+          "da": "Emil er en rigtig dygtig underviser, der meget bestemt hjælper mig med at opnå mine mål. Undervisningen foregår ud fra mine personlige interesser og musiksmag, hvilket gør undervisningen super motiverende!",
+          "en": "Emil is a really skilled teacher who, with real determination, helps me achieve my goals. The lessons are based on my personal interests and musical taste, which makes the teaching super motivating!"
+        },
+        "date": {
+          "da": "",
+          "en": ""
+        },
+        "stars": 5
+      },
+      {
+        "name": "Anders Ekstrøm Nilou",
+        "reviewer": "Emily Daverne",
+        "quote": {
+          "da": "",
+          "en": ""
+        },
+        "date": {
+          "da": "",
+          "en": ""
+        },
+        "stars": 5
+      },
+      {
+        "name": "Jason Shooster",
+        "reviewer": "Oliver Q. C.",
+        "quote": {
+          "da": "Jason er meget venlig og en rigtig god underviser. Han tilpasser timen til dine behov og måder at lære på - hvilket er meget hjælpsomt.",
+          "en": "Jason is very friendly and a great teacher. He adapts the lesson to your needs and ways of learning - which is very helpful."
+        },
+        "date": {
+          "da": "Oprettet den 13/11/26",
+          "en": "Posted 13/11/26"
+        },
+        "stars": 5
       }
     ]
   },
@@ -713,8 +772,8 @@
       "en": "A Christmas gift card - Valby Guitar School"
     },
     "metaDescription": {
-      "da": "Giv guitarundervisning i julegave. Vælg 1, 5, 10 eller 20 lektioner hos Valby Guitarskole. Gavekortet sendes, når betalingen er gået ind.",
-      "en": "Give guitar lessons as a Christmas gift. Choose 1, 5, 10 or 20 lessons at Valby Guitar School. The gift card is sent once payment has arrived."
+      "da": "Giv guitarundervisning i julegave. Vælg 5, 10 eller en sæson på 20 lektioner hos Valby Guitarskole. Gavekortet sendes, når betalingen er gået ind.",
+      "en": "Give guitar lessons as a Christmas gift. Choose 5, 10 or a season of 20 lessons at Valby Guitar School. The gift card is sent once payment has arrived."
     },
     "navCampaign": {
       "da": "Jul",
@@ -753,8 +812,8 @@
       "en": "on."
     },
     "intro": {
-      "da": "Et gavekort til guitar, elguitar, bas eller ukulele hos Valby Guitarskole. Vælg 1, 5, 10 eller 20 lektioner. Vi sender kortet, når betalingen er gået ind - klar til at give videre.",
-      "en": "A gift card for guitar, electric guitar, bass or ukulele at Valby Guitar School. Choose 1, 5, 10 or 20 lessons. We send the card once payment has arrived - ready to pass on."
+      "da": "Et gavekort til guitar, elguitar, bas eller ukulele hos Valby Guitarskole. Vælg 5, 10 eller en sæson på 20 lektioner. Vi sender kortet, når betalingen er gået ind - klar til at give videre.",
+      "en": "A gift card for guitar, electric guitar, bass or ukulele at Valby Guitar School. Choose 5, 10 or a season of 20 lessons. We send the card once payment has arrived - ready to pass on."
     },
     "deadline": {
       "da": "Bestil senest juleaften, hvis gaven skal nå frem inden jul.",
@@ -814,8 +873,8 @@
       "en": "Choose a course"
     },
     "packagesTitle1": {
-      "da": "Fire gaver.",
-      "en": "Four gifts."
+      "da": "Tre gaver.",
+      "en": "Three gifts."
     },
     "packagesTitle2": {
       "da": "Samme skole.",
@@ -835,13 +894,6 @@
     },
     "packageCopy": [
       {
-        "offer": "Prøvetime",
-        "text": {
-          "da": "Én lektion til den, der vil prøve skolen, før der bliver talt om mere.",
-          "en": "One lesson for someone who wants to try the school before deciding on more."
-        }
-      },
-      {
         "offer": "5 lektioner",
         "text": {
           "da": "Fem lektioner. Nok til at komme i gang og mærke, om det fænger.",
@@ -858,8 +910,8 @@
       {
         "offer": "Halvt år",
         "text": {
-          "da": "Et halvt år med fast tid. Til den, der virkelig skal i gang.",
-          "en": "Six months with a regular time. For someone who is ready to begin in earnest."
+          "da": "Fast tid gennem sæsonen. Til den, der virkelig skal i gang.",
+          "en": "A regular time through the season. For someone who is ready to begin in earnest."
         }
       }
     ],
@@ -882,8 +934,8 @@
           "en": "Choose a course"
         },
         "text": {
-          "da": "Vælg 1, 5, 10 eller 20 lektioner, og skriv hvem kortet er til.",
-          "en": "Choose 1, 5, 10 or 20 lessons, and write who the card is for."
+          "da": "Vælg 5, 10 eller en sæson på 20 lektioner, og skriv hvem kortet er til.",
+          "en": "Choose 5, 10 or a season of 20 lessons, and write who the card is for."
         }
       },
       {
