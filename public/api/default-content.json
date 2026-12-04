@@ -1,0 +1,1057 @@
+{
+  "updated": "2026-11-19T12:00:00Z",
+  "meta": {
+    "title": {
+      "da": "Valby Guitarskole - Find din lyd",
+      "en": "Valby Guitar School - Find your sound"
+    },
+    "description": {
+      "da": "En lokalt grundlagt guitarskole i Valby. Nærværende undervisning for børn, unge og voksne - og et hus, hvor man kender hinanden.",
+      "en": "A locally founded guitar school in Valby. Personal lessons for children, young people and adults - and a house where people know each other."
+    }
+  },
+  "nav": {
+    "lessons": {
+      "da": "Undervisning",
+      "en": "Lessons"
+    },
+    "pricing": {
+      "da": "Priser",
+      "en": "Pricing"
+    },
+    "teachers": {
+      "da": "Undervisere",
+      "en": "Teachers"
+    },
+    "about": {
+      "da": "Om skolen",
+      "en": "About"
+    },
+    "contact": {
+      "da": "Kontakt",
+      "en": "Contact"
+    },
+    "book": {
+      "da": "Book en prøvetime",
+      "en": "Book a trial lesson"
+    }
+  },
+  "hero": {
+    "eyebrow": {
+      "da": "En lokal skole i Valby",
+      "en": "A local school in Valby"
+    },
+    "titleLine1": {
+      "da": "Find din lyd.",
+      "en": "Find your sound."
+    },
+    "titleLine2": {
+      "da": "I dit tempo.",
+      "en": "At your pace."
+    },
+    "intro": {
+      "da": "Personlig guitarundervisning for børn, unge og voksne. Skolen er grundlagt her i Valby, og du er velkommen uanset om du skal lære din første akkord eller finpudse dit spil.",
+      "en": "Personal guitar lessons for children, young people and adults. The school was founded here in Valby, and you are welcome whether you are learning your first chord or refining your playing."
+    },
+    "book": {
+      "da": "Book en prøvetime",
+      "en": "Book a trial lesson"
+    },
+    "prices": {
+      "da": "Se priser og forløb",
+      "en": "See prices and courses"
+    },
+    "video": "/video/welcome.mp4",
+    "imageAlt": {
+      "da": "Velkomstvideo fra Valby Guitarskole",
+      "en": "Welcome video from Valby Guitar School"
+    },
+    "play": {
+      "da": "Afspil med lyd",
+      "en": "Play with sound"
+    },
+    "photoCredit": {
+      "da": "Foreløbig video",
+      "en": "Placeholder video"
+    }
+  },
+  "marquee": {
+    "label": {
+      "da": "Undervisning for alle niveauer",
+      "en": "Lessons for all levels"
+    },
+    "items": [
+      {
+        "da": "Akustisk guitar",
+        "en": "Acoustic guitar"
+      },
+      {
+        "da": "Elguitar",
+        "en": "Electric guitar"
+      },
+      {
+        "da": "Ukulele",
+        "en": "Ukulele"
+      },
+      {
+        "da": "Bas",
+        "en": "Bass"
+      },
+      {
+        "da": "Begynder",
+        "en": "Beginner"
+      },
+      {
+        "da": "Øvet",
+        "en": "Advanced"
+      },
+      {
+        "da": "Professionel",
+        "en": "Professional"
+      },
+      {
+        "da": "Børn & voksne",
+        "en": "Children & adults"
+      }
+    ]
+  },
+  "audience": {
+    "eyebrow": {
+      "da": "Plads til alle slags guitarister",
+      "en": "Room for every kind of guitarist"
+    },
+    "titleLine1": {
+      "da": "Undervisning, der",
+      "en": "Lessons made"
+    },
+    "titleLine2": {
+      "da": "passer til dig",
+      "en": "for you"
+    },
+    "noteBefore": {
+      "da": "Ingen standardplaner. Vi starter med den musik, ",
+      "en": "No standard plans. We begin with the music "
+    },
+    "noteStrong": {
+      "da": "du",
+      "en": "you"
+    },
+    "noteAfter": {
+      "da": " holder af.",
+      "en": " love."
+    },
+    "instrumentNote": {
+      "da": "Akustisk guitar, elguitar, ukulele og bas. Har du ikke et instrument, kan du leje et, så du ikke skal investere, før du er i gang.",
+      "en": "Acoustic guitar, electric guitar, ukulele and bass. If you don't have an instrument, you can rent one, so you don't have to invest before you've started."
+    },
+    "groups": [
+      {
+        "title": {
+          "da": "Begyndere",
+          "en": "Beginners"
+        },
+        "text": {
+          "da": "Vi tager det helt fra bunden. Du lærer akkorder, rytme og dine første sange - uden unødigt teori-tungt stof.",
+          "en": "We start with the fundamentals. Learn chords, rhythm and your first songs - without unnecessary, theory-heavy material."
+        }
+      },
+      {
+        "title": {
+          "da": "Øvede",
+          "en": "Advanced players"
+        },
+        "text": {
+          "da": "Få nye værktøjer, bryd gamle vaner og få din teknik og musikalitet til at hænge bedre sammen.",
+          "en": "Gain new tools, break old habits and bring your technique and musicality together."
+        }
+      },
+      {
+        "title": {
+          "da": "Erfarne & professionelle",
+          "en": "Experienced & professional"
+        },
+        "text": {
+          "da": "Fordyb dig i avanceret teknik, improvisation, klang og musikalsk fortolkning med kvalificeret sparring.",
+          "en": "Explore advanced technique, improvisation, tone and musical interpretation with expert guidance."
+        }
+      },
+      {
+        "title": {
+          "da": "Børn & unge",
+          "en": "Children & young people"
+        },
+        "text": {
+          "da": "Legende undervisning med hurtige succesoplevelser, favoritnumre og plads til både nysgerrighed og ambitioner.",
+          "en": "Playful lessons with early wins, favourite songs and room for both curiosity and ambition."
+        }
+      }
+    ]
+  },
+  "instruments": {
+    "label": {
+      "da": "Instrument",
+      "en": "Instrument"
+    },
+    "rental": {
+      "da": "Jeg har ikke et instrument og vil gerne leje et.",
+      "en": "I don't have an instrument and would like to rent one."
+    },
+    "options": [
+      {
+        "da": "Akustisk guitar",
+        "en": "Acoustic guitar"
+      },
+      {
+        "da": "Elguitar",
+        "en": "Electric guitar"
+      },
+      {
+        "da": "Ukulele",
+        "en": "Ukulele"
+      },
+      {
+        "da": "Bas",
+        "en": "Bass"
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": {
+      "da": "Vælg dit forløb",
+      "en": "Choose your course"
+    },
+    "titleLine1": {
+      "da": "En god start.",
+      "en": "A great start."
+    },
+    "titleLine2": {
+      "da": "På dine vilkår.",
+      "en": "On your terms."
+    },
+    "intro": {
+      "da": "Forløbene herunder er 1:1-undervisning og tilpasses dit niveau, din musiksmag og det, du gerne vil kunne. Alle priser er for lektioner på 30 minutter. Et hold på to varer 45 minutter, og et hold på tre varer 60 minutter.",
+      "en": "The courses below are taught one-to-one and tailored to your level, musical taste and goals. All prices are for 30-minute lessons. A class of two lasts 45 minutes, and a class of three lasts 60 minutes."
+    },
+    "choose": {
+      "da": "Vælg",
+      "en": "Choose"
+    },
+    "offers": [
+      {
+        "name": {
+          "da": "Prøvetime",
+          "en": "Trial lesson"
+        },
+        "price": {
+          "da": "300 kr.",
+          "en": "DKK 300"
+        },
+        "text": {
+          "da": "Mærk efter, om undervisningen og kemien passer til dig.",
+          "en": "See whether the teaching style and personal chemistry feel right."
+        },
+        "note": {
+          "da": "30 min. · Ingen binding",
+          "en": "30 min. · No commitment"
+        },
+        "tone": "cream"
+      },
+      {
+        "name": {
+          "da": "5 lektioner",
+          "en": "5 lessons"
+        },
+        "price": {
+          "da": "1.500 kr.",
+          "en": "DKK 1,500"
+        },
+        "text": {
+          "da": "Et kort forløb, når du vil i gang uden at binde dig til en hel sæson.",
+          "en": "A short course when you want to begin without committing to a whole season."
+        },
+        "note": {
+          "da": "5 × 30 min. · 300 kr. pr. lektion",
+          "en": "5 × 30 min. · DKK 300 per lesson"
+        },
+        "tone": "yellow"
+      },
+      {
+        "name": {
+          "da": "10 lektioner",
+          "en": "10 lessons"
+        },
+        "price": {
+          "da": "2.850 kr.",
+          "en": "DKK 2,850"
+        },
+        "text": {
+          "da": "Til dig, der vil skabe momentum og mærke tydelig udvikling.",
+          "en": "For players who want to build momentum and make clear progress."
+        },
+        "note": {
+          "da": "10 × 30 min. · Spar 150 kr.",
+          "en": "10 × 30 min. · Save DKK 150"
+        },
+        "tone": "coral"
+      },
+      {
+        "name": {
+          "da": "Halvt år",
+          "en": "Six months"
+        },
+        "price": {
+          "da": "5.750 kr.",
+          "en": "DKK 5,750"
+        },
+        "text": {
+          "da": "Fast ugentlig tid og et personligt forløb gennem hele sæsonen.",
+          "en": "A fixed weekly time and a personal course throughout the season."
+        },
+        "note": {
+          "da": "20 × 30 min. · Spar 250 kr.",
+          "en": "20 × 30 min. · Save DKK 250"
+        },
+        "tone": "green"
+      }
+    ],
+    "group": {
+      "eyebrow": {
+        "da": "Holdundervisning",
+        "en": "Group lessons"
+      },
+      "title": {
+        "da": "Et hold på to",
+        "en": "A class of two"
+      },
+      "text": {
+        "da": "Spil sammen med én anden. To elever og én underviser, samlet efter instrument og niveau. Et hold på to varer 45 minutter. Er I tre, varer lektionen 60 minutter.",
+        "en": "Play with one other person. Two students and one teacher, matched by instrument and level. A class of two lasts 45 minutes. A class of three lasts 60 minutes."
+      },
+      "note": {
+        "da": "2 elever · 45 min.",
+        "en": "2 students · 45 min."
+      },
+      "noteThree": {
+        "da": "3 elever · 60 min.",
+        "en": "3 students · 60 min."
+      },
+      "button": {
+        "da": "Book et hold",
+        "en": "Book a group class"
+      },
+      "bookingName": {
+        "da": "Hold på to",
+        "en": "Group of two"
+      },
+      "formIntro": {
+        "da": "Et hold på to varer 45 minutter. Et hold på tre varer 60 minutter. Du betaler først, når tiden er aftalt.",
+        "en": "A class of two lasts 45 minutes. A class of three lasts 60 minutes. You only pay once a time has been agreed."
+      }
+    }
+  },
+  "gift": {
+    "eyebrow": {
+      "da": "Giv musik i gave",
+      "en": "Give the gift of music"
+    },
+    "title": {
+      "da": "Et gavekort, der bliver ved med at spille",
+      "en": "A gift card that keeps on playing"
+    },
+    "text": {
+      "da": "Vælg 5, 10 eller en sæson på 20 lektioner. Du betaler med MobilePay eller bankoverførsel, og vi sender gavekortet, når betalingen er gået ind.",
+      "en": "Choose 5, 10 or a season of 20 lessons. Pay by MobilePay or bank transfer, and we send the gift card once the payment has arrived."
+    },
+    "button": {
+      "da": "Køb gavekort",
+      "en": "Buy a gift card"
+    },
+    "bookingName": {
+      "da": "Gavekort",
+      "en": "Gift card"
+    },
+    "dismiss": {
+      "da": "Nej tak",
+      "en": "No thanks"
+    },
+    "close": {
+      "da": "Luk gavekortet",
+      "en": "Close gift card"
+    }
+  },
+  "teachers": {
+    "eyebrow": {
+      "da": "Hvem du møder",
+      "en": "Who you will meet"
+    },
+    "titleLine1": {
+      "da": "Vores undervisere.",
+      "en": "Our teachers."
+    },
+    "titleLine2": {
+      "da": "Samme skole.",
+      "en": "The same school."
+    },
+    "intro": {
+      "da": "De er højtuddannede fra konservatoriet og en del af den samme lokale skole. De har solid undervisningserfaring, hver deres instrument og et langt liv på scenen.",
+      "en": "They are highly educated at conservatories and part of the same local school. They have solid teaching experience, their own instrument, and a long life on stage."
+    },
+    "educationLabel": {
+      "da": "Uddannelse",
+      "en": "Education"
+    },
+    "teachingLabel": {
+      "da": "Undervisning",
+      "en": "Teaching"
+    },
+    "liveLabel": {
+      "da": "På scenen",
+      "en": "On stage"
+    },
+    "note": {
+      "da": "Du kan ikke vælge en bestemt underviser. Erfarne elever kan undervejs prøve forskellige undervisere og hente ny inspiration.",
+      "en": "You cannot choose a specific teacher. Experienced students can try different teachers along the way and find new inspiration."
+    },
+    "people": [
+      {
+        "name": "Emil Brun Madsen",
+        "image": "/teachers/emil-brun-madsen.jpg",
+        "video": "",
+        "instrument": {
+          "da": "Elbas, kontrabas, hørelære",
+          "en": "Electric bass, double bass"
+        },
+        "text": {
+          "da": "Bassist, komponist og underviser med over 20 års erfaring. Emil bevæger sig på tværs af genrer og brænder for at gøre musik både sjovt, inspirerende og udviklende.",
+          "en": "Bassist, composer and teacher with over 20 years of experience. Emil explores a wide range of musical styles and is passionate about making music fun, inspiring and rewarding."
+        },
+        "education": {
+          "da": "Carl Nielsen Akademiet. Studier i New York.",
+          "en": "Carl Nielsen Academy. Studies in New York."
+        },
+        "teaching": {
+          "da": "Over 20 års erfaring med bas, guitar, samspil, teori og musikproduktion.",
+          "en": "Over 20 years of experience teaching bass, guitar, ensemble playing, theory and music production."
+        },
+        "artists": {
+          "da": "George Garzone Dynamo Trio, Carl Winther trio, Bo Evers, Gypsy Vendetta m.fl.",
+          "en": "George Garzone Dynamo Trio, Carl Winther trio, Bo Evers, Gypsy Vendetta m.fl."
+        }
+      },
+      {
+        "name": "Anders Ekstrøm Nilou",
+        "image": "/teachers/anders-ekstroem-nilou.jpg",
+        "video": "",
+        "instrument": {
+          "da": "Guitar, Elektrisk guitar",
+          "en": "Guitar, Electric guitar"
+        },
+        "text": {
+          "da": "Guitarist med mange års erfaring fra livescenen og en kærlighed til jazz, improvisation og musikalsk udfoldelse. Anders tager udgangspunkt i den enkelte elev og kombinerer teknik, teori og spilleglæde.",
+          "en": "A guitarist with extensive live experience and a passion for jazz, improvisation and musical expression. Anders tailors his teaching to each student, combining technique, theory and the joy of playing."
+        },
+        "education": {
+          "da": "Rytmisk Musikkonservatorium. Helsingør MGK.",
+          "en": "Rhythmic Music Conservatory, Copenhagen."
+        },
+        "teaching": {
+          "da": "Fra de første akkorder til improvisation, teknik og videreudvikling af den erfarne guitarist. Rytmisk center, Helsingør MGK og Musikskole, Helsingør ungdomsskole, privatelever",
+          "en": "From first chords to improvisation, technique and further development for experienced players. Rytmisk center, Helsingør MGK og Musikskole, Helsingør ungdomsskole, private students"
+        },
+        "artists": {
+          "da": "Gypsy Vendetta, Bo Evers, Cosmic Rabbitholes, Hammer of the Gods, Stefan Grabowski",
+          "en": "Gypsy Vendetta, Bo Evers, Cosmic Rabbitholes, Hammer of the Gods, Stefan Grabowski"
+        }
+      },
+      {
+        "name": "Jason Shooster",
+        "image": "/teachers/jason-shooster.jpg",
+        "video": "",
+        "instrument": {
+          "da": "Guitar",
+          "en": "Guitar"
+        },
+        "text": {
+          "da": "Hej! Mit navn er Jason Shooster, og jeg er professionel guitarist med over 25 års erfaring som musiker og knap 10 års erfaring som guitarunderviser. Jeg har en særlig passion for improvisationsmusik med fokus på jazz, swing og den tidlige bebop. Gennem årene har jeg dog også beskæftiget mig indgående med en række andre genrer, herunder funk, rock og soul. For mig er det vigtigste, at guitarundervisningen både er inspirerende, sjov og tilpasset den enkelte elev. Mit mål er at skabe et trygt og motiverende undervisningsmiljø, hvor du kan udvikle dig som guitarist og samtidig bevare glæden ved at spille musik.",
+          "en": "Hi! My name is Jason Shooster, and I am a professional guitarist with more than 25 years of experience as a musician and nearly 10 years as a guitar teacher. I have a particular passion for improvisation, with a focus on jazz, swing and early bebop. Over the years I have also worked in depth with other genres, including funk, rock and soul. What matters most to me is that guitar lessons are inspiring, fun and tailored to each student. My goal is to create a safe and motivating space where you can develop as a guitarist and keep the joy of playing."
+        },
+        "education": {
+          "da": "Det Kongelige Musikkonservatoriet. University of Florida",
+          "en": "The Royal Danish Academy of Music. University of Florida"
+        },
+        "teaching": {
+          "da": "Knap 10 års erfaring som guitarunderviser. Undervisningen er inspirerende, sjov og tilpasset den enkelte elev.",
+          "en": "Nearly 10 years as a guitar teacher. Lessons are inspiring, fun and tailored to each student."
+        },
+        "artists": {
+          "da": "Jacob Fischer Gypsy Trio, A Little Human!, Madame Machine, Mo Hippa Section, Hot Club de Pai, Kraftdyr",
+          "en": "Jacob Fischer Gypsy Trio, A Little Human!, Madame Machine, Mo Hippa Section, Hot Club de Pai, Kraftdyr"
+        }
+      },
+      {
+        "name": "David Klinke Jørgensen",
+        "image": "/teachers/david-klinke-jorgensen.jpg",
+        "video": "",
+        "instrument": {
+          "da": "Elguitar, akustisk guitar, lapsteel, Pedal steel",
+          "en": "Electric guitar, acoustic guitar, lapsteel, Pedal steel"
+        },
+        "text": {
+          "da": "David brænder for guitaren og for at hjælpe elever med at udvikle deres musikalitet, teknik og spilleglæde. Undervisningen tager udgangspunkt i elevens niveau, interesser og ambitioner.",
+          "en": "A short introduction goes here."
+        },
+        "education": {
+          "da": "The Institute of Contemporary Music Performance, London",
+          "en": "The Institute of Contemporary Music Performance, London"
+        },
+        "teaching": {
+          "da": "Individuel undervisning med fokus på musikalitet, teknik og spilleglæde.",
+          "en": "Individual lessons focused on musicality, technique and the joy of playing."
+        },
+        "artists": {
+          "da": "George Ezra, Silas Bjerregård",
+          "en": "The list of artists goes here."
+        }
+      }
+    ]
+  },
+  "reviews": {
+    "eyebrow": {
+      "da": "Anbefalinger",
+      "en": "Recommendations"
+    },
+    "titleLine1": {
+      "da": "Korte anbefalinger.",
+      "en": "Short recommendations."
+    },
+    "titleLine2": {
+      "da": "Fra undervisningen.",
+      "en": "From the lessons."
+    },
+    "starsAria": {
+      "da": "5 ud af 5",
+      "en": "5 out of 5"
+    },
+    "entries": [
+      {
+        "name": "Emil Brun Madsen",
+        "reviewer": "Sylvester E.",
+        "quote": {
+          "da": "Emil er en rigtig dygtig underviser, der meget bestemt hjælper mig med at opnå mine mål. Undervisningen foregår ud fra mine personlige interesser og musiksmag, hvilket gør undervisningen super motiverende!",
+          "en": "Emil is a really skilled teacher who, with real determination, helps me achieve my goals. The lessons are based on my personal interests and musical taste, which makes the teaching super motivating!"
+        },
+        "date": {
+          "da": "",
+          "en": ""
+        },
+        "stars": 5
+      },
+      {
+        "name": "Anders Ekstrøm Nilou",
+        "reviewer": "Emily Daverne",
+        "quote": {
+          "da": "",
+          "en": ""
+        },
+        "date": {
+          "da": "",
+          "en": ""
+        },
+        "stars": 5
+      },
+      {
+        "name": "Jason Shooster",
+        "reviewer": "Oliver Q. C.",
+        "quote": {
+          "da": "Jason er meget venlig og en rigtig god underviser. Han tilpasser timen til dine behov og måder at lære på - hvilket er meget hjælpsomt.",
+          "en": "Jason is very friendly and a great teacher. He adapts the lesson to your needs and ways of learning - which is very helpful."
+        },
+        "date": {
+          "da": "Oprettet den 13/11/26",
+          "en": "Posted 13/11/26"
+        },
+        "stars": 5
+      }
+    ]
+  },
+  "about": {
+    "imageAlt": {
+      "da": "Hyggeligt musiklokale med guitarer",
+      "en": "Welcoming music room with guitars"
+    },
+    "since": {
+      "da": "Opstart",
+      "en": "Opening"
+    },
+    "year": "2027",
+    "place": {
+      "da": "i Valby",
+      "en": "in Valby"
+    },
+    "eyebrow": {
+      "da": "Grundlagt her i Valby",
+      "en": "Founded here in Valby"
+    },
+    "titleLine1": {
+      "da": "Musik vokser bedst",
+      "en": "Music grows best"
+    },
+    "titleLine2": {
+      "da": "i et lokalt hus",
+      "en": "in a local house"
+    },
+    "lead": {
+      "da": "Skolen er startet her og hører til i kvarteret. Du undervises af erfarne, højtuddannede musikere, og der er plads til spilleglæde, til at kende dem omkring dig og til høje ambitioner.",
+      "en": "The school started here and belongs to the neighbourhood. You are taught by experienced, highly educated musicians, with room for the joy of playing, for knowing the people around you, and for high ambitions."
+    },
+    "points": [
+      {
+        "title": {
+          "da": "Fagligt stærkt",
+          "en": "Expert teaching"
+        },
+        "text": {
+          "da": "Højtuddannede musikere med solid undervisningserfaring.",
+          "en": "Highly educated musicians with extensive teaching experience."
+        }
+      },
+      {
+        "title": {
+          "da": "Nærværende",
+          "en": "Attentive"
+        },
+        "text": {
+          "da": "Enkeltundervisning med fuldt fokus - eller et hold på to.",
+          "en": "One-to-one teaching with complete focus - or a class of two."
+        }
+      },
+      {
+        "title": {
+          "da": "Lokalt",
+          "en": "Local"
+        },
+        "text": {
+          "da": "Grundlagt i Valby, tæt på stationen og hverdagen omkring os.",
+          "en": "Founded in Valby, close to the station and everyday life around us."
+        }
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": {
+      "da": "Klar til næste skridt?",
+      "en": "Ready for the next step?"
+    },
+    "titleLine1": {
+      "da": "Kom forbi.",
+      "en": "Come by."
+    },
+    "titleLine2": {
+      "da": "Prøv det af.",
+      "en": "Give it a try."
+    },
+    "text": {
+      "da": "En prøvetime på 30 minutter koster 300 kr. og kræver ingen binding. Kom forbi huset i Valby, så finder vi en tid.",
+      "en": "A 30-minute trial lesson costs DKK 300 with no commitment. Come by the house in Valby, and we will find a time."
+    },
+    "button": {
+      "da": "Book din prøvetime",
+      "en": "Book your trial lesson"
+    },
+    "bookingName": {
+      "da": "Prøvetime",
+      "en": "Trial lesson"
+    }
+  },
+  "newsletter": {
+    "button": {
+      "da": "Tilmeld nyhedsbrev",
+      "en": "Join the newsletter"
+    },
+    "hook": {
+      "da": "Grundlagt her i Valby. Få besked, når huset holder koncerter og små aftener.",
+      "en": "Founded here in Valby. Hear when the house has concerts and small evenings."
+    },
+    "eyebrow": {
+      "da": "Lokalt grundlagt",
+      "en": "Locally founded"
+    },
+    "title": {
+      "da": "Med til det, der sker.",
+      "en": "In on what happens."
+    },
+    "intro": {
+      "da": "Skolen er startet her i kvarteret. Korte mails om koncerter, små aftener og ledige tider - kun når der er noget at fortælle. Du kan altid framelde dig.",
+      "en": "The school started here in the neighbourhood. Short emails about concerts, small evenings and open times - only when there is something to tell. You can unsubscribe at any time."
+    },
+    "checkbox": {
+      "da": "Ja tak, tilmeld mig nyhedsbrevet.",
+      "en": "Yes, sign me up for the newsletter."
+    },
+    "note": {
+      "da": "Vi bruger din e-mail til nyhedsbrevet og ikke til andet.",
+      "en": "We use your email for the newsletter and nothing else."
+    },
+    "submit": {
+      "da": "Tilmeld",
+      "en": "Sign up"
+    },
+    "successTitle": {
+      "da": "Du er tilmeldt.",
+      "en": "You are signed up."
+    },
+    "successText": {
+      "da": "Vi skriver, når huset har koncerter, aftener eller ledige tider.",
+      "en": "We will write when the house has concerts, evenings or open times."
+    },
+    "teaser": {
+      "da": "Grundlagt her i Valby. Koncerter, små aftener og ledige tider.",
+      "en": "Founded here in Valby. Concerts, small evenings and open times."
+    },
+    "teaserClose": {
+      "da": "Luk",
+      "en": "Close"
+    }
+  },
+  "campaign": {
+    "active": "ja",
+    "until": "2026-11-30",
+    "eyebrow": {
+      "da": "Musik i gave",
+      "en": "The gift of music"
+    },
+    "titleLine1": {
+      "da": "Giv dig selv",
+      "en": "Give yourself"
+    },
+    "titleLine2": {
+      "da": "den første time.",
+      "en": "the first lesson."
+    },
+    "text": {
+      "da": "Prøvetimen koster 150 kr. denne uge, halvdelen af prisen. 30 minutter og ingen binding - mærk efter, om skolen er noget for dig.",
+      "en": "The trial lesson is DKK 150 this week, half the price. 30 minutes and no commitment - see whether the school is right for you."
+    },
+    "price": {
+      "da": "150 kr.",
+      "en": "DKK 150"
+    },
+    "was": {
+      "da": "Normalpris 300 kr.",
+      "en": "Usually DKK 300"
+    },
+    "button": {
+      "da": "Book prøvetimen",
+      "en": "Book the trial lesson"
+    },
+    "dismiss": {
+      "da": "Nej tak",
+      "en": "No thanks"
+    },
+    "close": {
+      "da": "Luk tilbuddet",
+      "en": "Close offer"
+    },
+    "bookingName": {
+      "da": "Prøvetime · halv pris",
+      "en": "Trial lesson · half price"
+    },
+    "formTitle": {
+      "da": "Book prøvetimen.",
+      "en": "Book the trial lesson."
+    },
+    "formIntro": {
+      "da": "Prøvetimen koster 150 kr. denne uge, halvdelen af normalprisen. Udfyld dine oplysninger, så finder vi en tid. Der er ingen binding.",
+      "en": "The trial lesson is DKK 150 this week, half the usual price. Leave your details and we will find a time. There is no commitment."
+    }
+  },
+  "christmas": {
+    "until": "2026-12-24",
+    "metaTitle": {
+      "da": "Gavekort til jul - Valby Guitarskole",
+      "en": "A Christmas gift card - Valby Guitar School"
+    },
+    "metaDescription": {
+      "da": "Giv guitarundervisning i julegave. Vælg 5, 10 eller en sæson på 20 lektioner hos Valby Guitarskole. Gavekortet sendes, når betalingen er gået ind.",
+      "en": "Give guitar lessons as a Christmas gift. Choose 5, 10 or a season of 20 lessons at Valby Guitar School. The gift card is sent once payment has arrived."
+    },
+    "navCampaign": {
+      "da": "Jul",
+      "en": "Christmas"
+    },
+    "navGift": {
+      "da": "Gavekort",
+      "en": "Gift card"
+    },
+    "navLessons": {
+      "da": "Undervisning",
+      "en": "Lessons"
+    },
+    "navSchool": {
+      "da": "Se skolen",
+      "en": "See the school"
+    },
+    "homeLink": {
+      "da": "Se julekampagnen",
+      "en": "See the Christmas campaign"
+    },
+    "eyebrow": {
+      "da": "Julegave · til og med 24. december",
+      "en": "A Christmas gift · through 24 December"
+    },
+    "endedEyebrow": {
+      "da": "Gavekort til undervisning",
+      "en": "A gift card for lessons"
+    },
+    "titleLine1": {
+      "da": "Giv musikken",
+      "en": "Give the music"
+    },
+    "titleLine2": {
+      "da": "videre.",
+      "en": "on."
+    },
+    "intro": {
+      "da": "Et gavekort til guitar, elguitar, bas eller ukulele hos Valby Guitarskole. Vælg 5, 10 eller en sæson på 20 lektioner. Vi sender kortet, når betalingen er gået ind - klar til at give videre.",
+      "en": "A gift card for guitar, electric guitar, bass or ukulele at Valby Guitar School. Choose 5, 10 or a season of 20 lessons. We send the card once payment has arrived - ready to pass on."
+    },
+    "deadline": {
+      "da": "Bestil senest juleaften, hvis gaven skal nå frem inden jul.",
+      "en": "Order by Christmas Eve if the gift needs to arrive before Christmas."
+    },
+    "endedNote": {
+      "da": "Julekampagnen er slut. Gavekort kan stadig bestilles året rundt.",
+      "en": "The Christmas campaign has ended. Gift cards can still be ordered all year."
+    },
+    "day": {
+      "da": "dag til juleaften",
+      "en": "day until Christmas Eve"
+    },
+    "days": {
+      "da": "dage til juleaften",
+      "en": "days until Christmas Eve"
+    },
+    "lastDay": {
+      "da": "I dag er sidste dag",
+      "en": "Today is the last day"
+    },
+    "button": {
+      "da": "Vælg gavekort",
+      "en": "Choose a gift card"
+    },
+    "lessonsLink": {
+      "da": "Tilmeld dig undervisning",
+      "en": "Sign up for lessons"
+    },
+    "video": "/video/welcome.mp4",
+    "imageAlt": {
+      "da": "Velkomstvideo fra Valby Guitarskole",
+      "en": "Welcome video from Valby Guitar School"
+    },
+    "play": {
+      "da": "Afspil med lyd",
+      "en": "Play with sound"
+    },
+    "photoCredit": {
+      "da": "Foreløbig video",
+      "en": "Placeholder video"
+    },
+    "cardKicker": {
+      "da": "Valby Guitarskole",
+      "en": "Valby Guitar School"
+    },
+    "cardTitle": {
+      "da": "Gavekort",
+      "en": "Gift card"
+    },
+    "cardLine": {
+      "da": "Gaven til den, der har alt",
+      "en": "The gift for the person who has everything"
+    },
+    "packagesEyebrow": {
+      "da": "Vælg et forløb",
+      "en": "Choose a course"
+    },
+    "packagesTitle1": {
+      "da": "Tre gaver.",
+      "en": "Three gifts."
+    },
+    "packagesTitle2": {
+      "da": "Samme skole.",
+      "en": "Same school."
+    },
+    "packagesIntro": {
+      "da": "Priserne er de samme som til almindelig undervisning. Du betaler med MobilePay eller bankoverførsel, og vi sender gavekortet, når betalingen er gået ind.",
+      "en": "The prices are the same as for regular lessons. Pay by MobilePay or bank transfer, and we send the gift card once the payment has arrived."
+    },
+    "give": {
+      "da": "Giv dette",
+      "en": "Give this"
+    },
+    "featured": {
+      "da": "Mest givet",
+      "en": "Most given"
+    },
+    "packageCopy": [
+      {
+        "offer": "5 lektioner",
+        "text": {
+          "da": "Fem lektioner. Nok til at komme i gang og mærke, om det fænger.",
+          "en": "Five lessons. Enough to get started and see whether it takes hold."
+        }
+      },
+      {
+        "offer": "10 lektioner",
+        "text": {
+          "da": "Ti lektioner. Den gave, der giver tid til at lære noget, der bliver hængende.",
+          "en": "Ten lessons. The gift that leaves time to learn something that stays."
+        }
+      },
+      {
+        "offer": "Halvt år",
+        "text": {
+          "da": "Fast tid gennem sæsonen. Til den, der virkelig skal i gang.",
+          "en": "A regular time through the season. For someone who is ready to begin in earnest."
+        }
+      }
+    ],
+    "stepsEyebrow": {
+      "da": "Sådan gør du",
+      "en": "How it works"
+    },
+    "stepsTitle1": {
+      "da": "Tre trin.",
+      "en": "Three steps."
+    },
+    "stepsTitle2": {
+      "da": "Så er gaven klar.",
+      "en": "Then the gift is ready."
+    },
+    "steps": [
+      {
+        "title": {
+          "da": "Vælg forløb",
+          "en": "Choose a course"
+        },
+        "text": {
+          "da": "Vælg 5, 10 eller en sæson på 20 lektioner, og skriv hvem kortet er til.",
+          "en": "Choose 5, 10 or a season of 20 lessons, and write who the card is for."
+        }
+      },
+      {
+        "title": {
+          "da": "Betal",
+          "en": "Pay"
+        },
+        "text": {
+          "da": "Du får en mail med MobilePay eller bankoverførsel. Kortet sendes, når betalingen er gået ind.",
+          "en": "You get an email with MobilePay or bank transfer. The card is sent once the payment has arrived."
+        }
+      },
+      {
+        "title": {
+          "da": "Giv det videre",
+          "en": "Pass it on"
+        },
+        "text": {
+          "da": "Gavekortet lander i din indbakke, klar til at printe eller sende videre.",
+          "en": "The gift card lands in your inbox, ready to print or forward."
+        }
+      }
+    ],
+    "lessonsEyebrow": {
+      "da": "Eller start selv",
+      "en": "Or start yourself"
+    },
+    "lessonsTitle1": {
+      "da": "Almindelig",
+      "en": "Regular"
+    },
+    "lessonsTitle2": {
+      "da": "undervisning.",
+      "en": "lessons."
+    },
+    "lessonsIntro": {
+      "da": "Kampagnen er til gaven. Herunder kan du tilmelde dig selv eller dit barn til den almindelige undervisning - prøvetime, kortere forløb eller et halvt år.",
+      "en": "The campaign is for the gift. Below, you can sign yourself or your child up for regular lessons - a trial, a shorter course, or six months."
+    },
+    "marqueeLabel": {
+      "da": "Gavekort til jul",
+      "en": "A Christmas gift card"
+    },
+    "marquee": [
+      {
+        "da": "Gavekort",
+        "en": "Gift card"
+      },
+      {
+        "da": "Guitar",
+        "en": "Guitar"
+      },
+      {
+        "da": "Elguitar",
+        "en": "Electric guitar"
+      },
+      {
+        "da": "Bas",
+        "en": "Bass"
+      },
+      {
+        "da": "Ukulele",
+        "en": "Ukulele"
+      },
+      {
+        "da": "Børn og voksne",
+        "en": "Children and adults"
+      },
+      {
+        "da": "Valby",
+        "en": "Valby"
+      },
+      {
+        "da": "Til juleaften",
+        "en": "Until Christmas Eve"
+      }
+    ]
+  },
+  "cookies": {
+    "text": {
+      "da": "Vi gemmer en cookie, så vi husker, hvis du lukker gavekortet eller tilbuddet. Så viser vi det ikke igen.",
+      "en": "We store a cookie so we remember if you close the gift card or the offer. Then we will not show it again."
+    },
+    "button": {
+      "da": "Det er fint",
+      "en": "That's fine"
+    },
+    "close": {
+      "da": "Luk",
+      "en": "Close"
+    }
+  },
+  "footer": {
+    "tagline1": {
+      "da": "Grundlagt i Valby.",
+      "en": "Founded in Valby."
+    },
+    "tagline2": {
+      "da": "Et hus for kvarteret.",
+      "en": "A house for the neighbourhood."
+    },
+    "findUs": {
+      "da": "Find os",
+      "en": "Find us"
+    },
+    "address1": "Valby Langgade 142",
+    "address2": "2500 Valby",
+    "contact": {
+      "da": "Kontakt",
+      "en": "Contact"
+    },
+    "email": "hej@valbyguitarskole.dk",
+    "phone": "+45 42630966",
+    "follow": {
+      "da": "Følg med",
+      "en": "Follow us"
+    }
+  }
+}
