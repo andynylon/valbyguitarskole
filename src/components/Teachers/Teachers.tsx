@@ -11,10 +11,8 @@ type Teacher = ReturnType<typeof useText>["content"]["teachers"]["people"][numbe
 export function Teachers() {
   const { content, tx } = useText()
   const { t } = useLanguage()
-  const { openBooking } = useBooking()
   const teachers = content.teachers
   const people = teachers.people.filter((person) => person.name.trim() !== "")
-  const group = content.pricing.group
   const scrollerRef = useRef<HTMLDivElement>(null)
   const [atStart, setAtStart] = useState(true)
   const [atEnd, setAtEnd] = useState(false)
@@ -111,6 +109,17 @@ export function Teachers() {
         ))}
       </div>
       <p className="teachers-note">{tx(teachers.note)}</p>
+    </section>
+  )
+}
+
+export function GroupClass() {
+  const { content, tx } = useText()
+  const { openBooking } = useBooking()
+  const group = content.pricing.group
+
+  return (
+    <section className="teacher-group">
       <article className="group-class">
         <div className="group-mark" aria-hidden="true">
           2

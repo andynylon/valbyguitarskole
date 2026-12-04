@@ -18,7 +18,7 @@ export function ChristmasPage() {
   const { openBooking } = useBooking()
   const christmas = content.christmas
   const { live, days } = useChristmasLive(christmas.until)
-  const featured = giftCourses.find((course) => course.offer === "10 lektioner") ?? giftCourses[2]
+  const featured = giftCourses.find((course) => course.offer === "10 lektioner") ?? giftCourses[1]
   const videoRef = useRef<HTMLVideoElement>(null)
   const [withSound, setWithSound] = useState(false)
   const packages = giftCourses.map((course) => {

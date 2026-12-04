@@ -14,7 +14,8 @@ import { Hero } from "@/components/Hero/Hero"
 import { Marquee } from "@/components/Marquee/Marquee"
 import { Pricing } from "@/components/Pricing/Pricing"
 import { Prompts } from "@/components/Prompts/Prompts"
-import { Teachers } from "@/components/Teachers/Teachers"
+import { Reviews } from "@/components/Reviews/Reviews"
+import { GroupClass, Teachers } from "@/components/Teachers/Teachers"
 import { isCampaignPath } from "@/lib/campaign"
 
 function HomePage() {
@@ -26,6 +27,8 @@ function HomePage() {
       <Audience />
       <Pricing />
       <Teachers />
+      <Reviews />
+      <GroupClass />
       <About />
       <Contact />
       <Footer />
