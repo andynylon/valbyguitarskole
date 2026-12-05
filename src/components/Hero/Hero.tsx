@@ -43,10 +43,11 @@ export function Hero() {
       <div className="hero-visual">
         <div className="sun-shape" />
         <div className="photo-frame">
-          <div className="welcome-video">
+          <div className={`welcome-video${withSound ? " is-playing" : ""}`}>
             <video
               ref={videoRef}
               src={encodeURI(hero.video)}
+              poster="/video/welcome-splash.jpg"
               playsInline
               controls={withSound}
               preload="metadata"
