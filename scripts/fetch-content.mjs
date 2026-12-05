@@ -87,6 +87,18 @@ function productionTeachersNeedRepo(people) {
   })
 }
 
+function preferRepoHeroVideo(current, fallback) {
+  const video = fallback?.hero?.video
+  if (!current?.hero || typeof video !== "string" || video.trim() === "") return current
+  return {
+    ...current,
+    hero: {
+      ...current.hero,
+      video,
+    },
+  }
+}
+
 function preferRepoTeachers(current, fallback) {
   const currentPeople = current?.teachers?.people
   const repoPeople = fallback?.teachers?.people
@@ -126,7 +138,7 @@ function fillMissing(current, fallback) {
     if (!(key in next)) next[key] = value
     else next[key] = fillMissing(next[key], value)
   }
-  return preferRepoTeachers(next, fallback)
+  return preferRepoHeroVideo(preferRepoTeachers(next, fallback), fallback)
 }
 
 export function mergePublishedContent(production, bundled) {
