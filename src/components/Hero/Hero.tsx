@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import { useBooking } from "@/context/BookingContext"
 import { useText } from "@/context/ContentContext"
 import { Arrow } from "@/components/icons/Arrow"
@@ -10,18 +10,6 @@ export function Hero() {
   const hero = content.hero
   const videoRef = useRef<HTMLVideoElement>(null)
   const [withSound, setWithSound] = useState(false)
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (reduceMotion) {
-      video.pause()
-      return
-    }
-    video.muted = true
-    void video.play().catch(() => {})
-  }, [hero.video])
 
   function playWithSound() {
     const video = videoRef.current
@@ -58,11 +46,8 @@ export function Hero() {
           <div className="welcome-video">
             <video
               ref={videoRef}
-              src={hero.video}
-              muted
-              loop
+              src={encodeURI(hero.video)}
               playsInline
-              autoPlay
               controls={withSound}
               preload="metadata"
               aria-label={tx(hero.imageAlt)}

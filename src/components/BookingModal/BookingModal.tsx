@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react"
 import { useBooking } from "@/context/BookingContext"
 import { useText } from "@/context/ContentContext"
 import { useLanguage } from "@/context/LanguageContext"
-import { giftPackageLabel, giftPackageOptions } from "@/data/giftCourses"
+import { giftCoursePrice, giftCourses, giftPackageLabel } from "@/data/giftCourses"
 import { Arrow } from "@/components/icons/Arrow"
 import { Check } from "@/components/icons/Check"
 import "./BookingModal.scss"
@@ -31,8 +31,8 @@ export function BookingModal() {
 
   useEffect(() => {
     if (!giftOffer) return
-    setStudentChoice(giftPackageLabel(content, language, giftOffer))
-  }, [giftOffer, language, content])
+    setStudentChoice(giftOffer)
+  }, [giftOffer])
 
   if (!selectedOffer && !newsletter) return null
 
@@ -48,7 +48,8 @@ export function BookingModal() {
     setSending(true)
     setError(false)
 
-    const student = String(form.get("student") ?? "")
+    const studentField = String(form.get("student") ?? "")
+    const student = giftCard ? giftPackageLabel(content, language, studentField) || studentField : studentField
     const chosenClass = groupOffer ? Number(form.get("classSize") ?? 2) : 1
 
     try {
@@ -172,6 +173,27 @@ export function BookingModal() {
                   <input name="company" tabIndex={-1} autoComplete="off" />
                 </label>
               </div>
+              {giftCard && (
+                <fieldset className="gift-packages span-2">
+                  <legend>{t("Forløb", "Course")}</legend>
+                  <div className="gift-package-options">
+                    {giftCourses.map((course) => (
+                      <label key={course.offer}>
+                        <input
+                          type="radio"
+                          name="student"
+                          value={course.offer}
+                          required
+                          checked={studentChoice === course.offer}
+                          onChange={() => setStudentChoice(course.offer)}
+                        />
+                        <span>{giftChoiceName(course.offer, language)}</span>
+                        <strong>{giftCoursePrice(content, language, course.offer)}</strong>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
               <label>
                 {t("Navn", "Name")}
                 <input name="name" autoFocus required placeholder={t("Dit navn", "Your name")} />
@@ -207,32 +229,43 @@ export function BookingModal() {
                   ) : (
                     <input type="hidden" name="classSize" value="1" />
                   )}
-                  <label>
-                    {giftCard ? t("Forløb", "Course") : t("Hvem skal spille?", "Who will be playing?")}
-                    <select
-                      name="student"
-                      value={studentChoice}
-                      required
-                      onChange={(event) => setStudentChoice(event.target.value)}
-                    >
-                      <option value="" disabled>
-                        {t("Vælg her", "Choose here")}
-                      </option>
-                      {giftCard ? (
-                        giftPackageOptions(content, language).map((option) => (
-                          <option key={option} value={option}>
-                            {option}
+                  {giftCard ? (
+                    <label>
+                      {tx(content.instruments.label)}
+                      <select
+                        name="instrument"
+                        value={instrumentChoice}
+                        required
+                        onChange={(event) => setInstrumentChoice(event.target.value)}
+                      >
+                        <option value="" disabled>
+                          {t("Vælg her", "Choose here")}
+                        </option>
+                        {content.instruments.options.map((option) => (
+                          <option key={option.da} value={tx(option)}>
+                            {tx(option)}
                           </option>
-                        ))
-                      ) : (
-                        <>
-                          <option>{t("Mig selv", "Myself")}</option>
-                          <option>{t("Mit barn", "My child")}</option>
-                          <option>{t("En anden", "Someone else")}</option>
-                        </>
-                      )}
-                    </select>
-                  </label>
+                        ))}
+                      </select>
+                    </label>
+                  ) : (
+                    <label>
+                      {t("Hvem skal spille?", "Who will be playing?")}
+                      <select
+                        name="student"
+                        value={studentChoice}
+                        required
+                        onChange={(event) => setStudentChoice(event.target.value)}
+                      >
+                        <option value="" disabled>
+                          {t("Vælg her", "Choose here")}
+                        </option>
+                        <option>{t("Mig selv", "Myself")}</option>
+                        <option>{t("Mit barn", "My child")}</option>
+                        <option>{t("En anden", "Someone else")}</option>
+                      </select>
+                    </label>
+                  )}
                   <fieldset className="moms-choice">
                     <legend>
                       {giftCard
@@ -270,24 +303,26 @@ export function BookingModal() {
                       <p className="moms-note">{momsNote(giftCard ? studentChoice : (selectedOffer ?? ""), t)}</p>
                     )}
                   </fieldset>
-                  <label>
-                    {tx(content.instruments.label)}
-                    <select
-                      name="instrument"
-                      value={instrumentChoice}
-                      required
-                      onChange={(event) => setInstrumentChoice(event.target.value)}
-                    >
-                      <option value="" disabled>
-                        {t("Vælg her", "Choose here")}
-                      </option>
-                      {content.instruments.options.map((option) => (
-                        <option key={option.da} value={tx(option)}>
-                          {tx(option)}
+                  {!giftCard && (
+                    <label>
+                      {tx(content.instruments.label)}
+                      <select
+                        name="instrument"
+                        value={instrumentChoice}
+                        required
+                        onChange={(event) => setInstrumentChoice(event.target.value)}
+                      >
+                        <option value="" disabled>
+                          {t("Vælg her", "Choose here")}
                         </option>
-                      ))}
-                    </select>
-                  </label>
+                        {content.instruments.options.map((option) => (
+                          <option key={option.da} value={tx(option)}>
+                            {tx(option)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
                   <label className="newsletter-choice">
                     <input type="checkbox" name="rental" value="yes" />
                     <span>{tx(content.instruments.rental)}</span>
@@ -359,6 +394,12 @@ export function BookingModal() {
       </div>
     </div>
   )
+}
+
+function giftChoiceName(offer: string, language: "da" | "en") {
+  if (offer === "Halvt år") return language === "da" ? "20 lektioner" : "20 lessons"
+  const course = giftCourses.find((item) => item.offer === offer)
+  return course?.[language] ?? offer
 }
 
 function momsNote(offer: string, t: (danish: string, english: string) => string) {
