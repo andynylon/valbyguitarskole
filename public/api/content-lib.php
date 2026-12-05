@@ -105,7 +105,9 @@ function content_fill_missing(array $content): array
         return $content;
     }
 
-    return content_use_repo_teachers(content_fill_missing_keys($content, $defaults), $defaults);
+    $filled = content_fill_missing_keys($content, $defaults);
+
+    return content_use_repo_hero_video(content_use_repo_teachers($filled, $defaults), $defaults);
 }
 
 function content_teacher_name(array $person): string
@@ -161,6 +163,21 @@ function content_production_teachers_need_repo(mixed $people): bool
     }
 
     return false;
+}
+
+function content_use_repo_hero_video(array $content, array $defaults): array
+{
+    $video = $defaults['hero']['video'] ?? null;
+    if (!is_string($video) || trim($video) === '') {
+        return $content;
+    }
+    if (!isset($content['hero']) || !is_array($content['hero']) || array_is_list($content['hero'])) {
+        return $content;
+    }
+
+    $content['hero']['video'] = $video;
+
+    return $content;
 }
 
 function content_use_repo_teachers(array $content, array $defaults): array

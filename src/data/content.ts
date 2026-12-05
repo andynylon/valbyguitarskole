@@ -81,6 +81,26 @@ function productionTeachersNeedRepo(people: unknown): boolean {
   })
 }
 
+function preferRepoHeroVideo<T>(current: T, fallback: T): T {
+  if (!current || typeof current !== "object" || Array.isArray(current)) return current
+  if (!fallback || typeof fallback !== "object" || Array.isArray(fallback)) return current
+  const currentRecord = current as Record<string, unknown>
+  const fallbackRecord = fallback as Record<string, unknown>
+  const currentHero = currentRecord.hero
+  const fallbackHero = fallbackRecord.hero
+  if (!currentHero || typeof currentHero !== "object" || Array.isArray(currentHero)) return current
+  if (!fallbackHero || typeof fallbackHero !== "object" || Array.isArray(fallbackHero)) return current
+  const video = (fallbackHero as { video?: unknown }).video
+  if (typeof video !== "string" || video.trim() === "") return current
+  return {
+    ...currentRecord,
+    hero: {
+      ...(currentHero as Record<string, unknown>),
+      video,
+    },
+  } as T
+}
+
 function preferRepoTeachers<T>(current: T, fallback: T): T {
   if (!current || typeof current !== "object" || Array.isArray(current)) return current
   if (!fallback || typeof fallback !== "object" || Array.isArray(fallback)) return current
@@ -129,7 +149,7 @@ export function fillMissingContent<T>(current: T, fallback: T): T {
     if (!(key in next)) next[key] = value
     else next[key] = fillMissingContent(next[key], value)
   }
-  return preferRepoTeachers(next as T, fallback)
+  return preferRepoHeroVideo(preferRepoTeachers(next as T, fallback), fallback)
 }
 
 export function isSiteContent(value: unknown): value is SiteContent {
