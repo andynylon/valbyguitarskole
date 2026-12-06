@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react"
 import { useBooking } from "@/context/BookingContext"
 import { useText } from "@/context/ContentContext"
 import { useLanguage } from "@/context/LanguageContext"
@@ -13,6 +13,7 @@ export function BookingModal() {
   const { selectedOffer, giftOffer, newsletter, submitted, closeBooking, markSubmitted } = useBooking()
   const [sending, setSending] = useState(false)
   const [error, setError] = useState(false)
+  const modalRef = useRef<HTMLDivElement>(null)
   const [studentChoice, setStudentChoice] = useState("")
   const [instrumentChoice, setInstrumentChoice] = useState("")
   const [classSize, setClassSize] = useState("1")
@@ -33,6 +34,13 @@ export function BookingModal() {
     if (!giftOffer) return
     setStudentChoice(giftOffer)
   }, [giftOffer])
+
+  useLayoutEffect(() => {
+    if (!submitted) return
+    const modal = modalRef.current
+    if (!modal) return
+    modal.scrollTop = 0
+  }, [submitted])
 
   if (!selectedOffer && !newsletter) return null
 
@@ -91,7 +99,7 @@ export function BookingModal() {
       role="presentation"
       onMouseDown={(event) => event.target === event.currentTarget && closeBooking()}
     >
-      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" ref={modalRef}>
         <button className="modal-close" onClick={closeBooking} aria-label={t("Luk", "Close")}>
           ×
         </button>

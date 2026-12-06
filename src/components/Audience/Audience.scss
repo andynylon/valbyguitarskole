@@ -127,6 +127,35 @@
   transform: rotate(-12deg);
 }
 
+.spark-icon {
+  position: relative;
+  width: 46px;
+  height: 46px;
+
+  i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1.6px;
+    height: 40px;
+    border-radius: 1px;
+    background: $coral-icon;
+    transform: translate(-50%, -50%);
+
+    &:nth-child(2) {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    &:nth-child(3) {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    &:nth-child(4) {
+      transform: translate(-50%, -50%) rotate(135deg);
+    }
+  }
+}
+
 .instrument-note {
   max-width: 620px;
   margin: 16px auto 0;

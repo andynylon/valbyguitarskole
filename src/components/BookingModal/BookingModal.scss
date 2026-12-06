@@ -5,19 +5,30 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgb(13 38 33 / 76%);
   display: grid;
   place-items: center;
   padding: 20px;
-  backdrop-filter: blur(5px);
   animation: fade 0.2s ease;
+
+  // Blur lives on a sibling, not an ancestor of the scrolling dialog.
+  // Safari otherwise leaves the dialog blank after the form is replaced.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(13 38 33 / 76%);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
 }
 
 .modal {
+  z-index: 1;
   background: $paper;
   width: min(100%, 590px);
   max-height: calc(100vh - 40px);
   overflow-y: auto;
+  overflow-anchor: none;
   padding: 52px;
   position: relative;
   box-shadow: 0 30px 100px rgb(0 0 0 / 30%);

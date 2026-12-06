@@ -61,7 +61,7 @@
       "da": "Se priser og forløb",
       "en": "See prices and courses"
     },
-    "video": "/video/valbyguitarskole_welcome - HD 1080p.mov",
+    "video": "/video/Valby Guitarskole web hej - HD 1080p.mov",
     "imageAlt": {
       "da": "Velkomstvideo fra Valby Guitarskole",
       "en": "Welcome video from Valby Guitar School"
@@ -414,6 +414,31 @@
     },
     "people": [
       {
+        "name": "Jason Shooster",
+        "image": "/teachers/jason-shooster.jpg",
+        "video": "",
+        "instrument": {
+          "da": "Guitar",
+          "en": "Guitar"
+        },
+        "text": {
+          "da": "Hej! Mit navn er Jason Shooster, og jeg er professionel guitarist med over 25 års erfaring som musiker og knap 10 års erfaring som guitarunderviser. Jeg har en særlig passion for improvisationsmusik med fokus på jazz, swing og den tidlige bebop. Gennem årene har jeg dog også beskæftiget mig indgående med en række andre genrer, herunder funk, rock og soul. For mig er det vigtigste, at guitarundervisningen både er inspirerende, sjov og tilpasset den enkelte elev. Mit mål er at skabe et trygt og motiverende undervisningsmiljø, hvor du kan udvikle dig som guitarist og samtidig bevare glæden ved at spille musik.",
+          "en": "Hi! My name is Jason Shooster, and I am a professional guitarist with more than 25 years of experience as a musician and nearly 10 years as a guitar teacher. I have a particular passion for improvisation, with a focus on jazz, swing and early bebop. Over the years I have also worked in depth with other genres, including funk, rock and soul. What matters most to me is that guitar lessons are inspiring, fun and tailored to each student. My goal is to create a safe and motivating space where you can develop as a guitarist and keep the joy of playing."
+        },
+        "education": {
+          "da": "Det Kongelige Musikkonservatoriet. University of Florida",
+          "en": "The Royal Danish Academy of Music. University of Florida"
+        },
+        "teaching": {
+          "da": "Knap 10 års erfaring som guitarunderviser. Undervisningen er inspirerende, sjov og tilpasset den enkelte elev.",
+          "en": "Nearly 10 years as a guitar teacher. Lessons are inspiring, fun and tailored to each student."
+        },
+        "artists": {
+          "da": "Jacob Fischer Gypsy Trio, A Little Human!, Madame Machine, Mo Hippa Section, Hot Club de Pai, Kraftdyr",
+          "en": "Jacob Fischer Gypsy Trio, A Little Human!, Madame Machine, Mo Hippa Section, Hot Club de Pai, Kraftdyr"
+        }
+      },
+      {
         "name": "Emil Brun Madsen",
         "image": "/teachers/emil-brun-madsen.jpg",
         "video": "",
@@ -461,31 +486,6 @@
         "artists": {
           "da": "Gypsy Vendetta, Bo Evers, Cosmic Rabbitholes, Hammer of the Gods, Stefan Grabowski",
           "en": "Gypsy Vendetta, Bo Evers, Cosmic Rabbitholes, Hammer of the Gods, Stefan Grabowski"
-        }
-      },
-      {
-        "name": "Jason Shooster",
-        "image": "/teachers/jason-shooster.jpg",
-        "video": "",
-        "instrument": {
-          "da": "Guitar",
-          "en": "Guitar"
-        },
-        "text": {
-          "da": "Hej! Mit navn er Jason Shooster, og jeg er professionel guitarist med over 25 års erfaring som musiker og knap 10 års erfaring som guitarunderviser. Jeg har en særlig passion for improvisationsmusik med fokus på jazz, swing og den tidlige bebop. Gennem årene har jeg dog også beskæftiget mig indgående med en række andre genrer, herunder funk, rock og soul. For mig er det vigtigste, at guitarundervisningen både er inspirerende, sjov og tilpasset den enkelte elev. Mit mål er at skabe et trygt og motiverende undervisningsmiljø, hvor du kan udvikle dig som guitarist og samtidig bevare glæden ved at spille musik.",
-          "en": "Hi! My name is Jason Shooster, and I am a professional guitarist with more than 25 years of experience as a musician and nearly 10 years as a guitar teacher. I have a particular passion for improvisation, with a focus on jazz, swing and early bebop. Over the years I have also worked in depth with other genres, including funk, rock and soul. What matters most to me is that guitar lessons are inspiring, fun and tailored to each student. My goal is to create a safe and motivating space where you can develop as a guitarist and keep the joy of playing."
-        },
-        "education": {
-          "da": "Det Kongelige Musikkonservatoriet. University of Florida",
-          "en": "The Royal Danish Academy of Music. University of Florida"
-        },
-        "teaching": {
-          "da": "Knap 10 års erfaring som guitarunderviser. Undervisningen er inspirerende, sjov og tilpasset den enkelte elev.",
-          "en": "Nearly 10 years as a guitar teacher. Lessons are inspiring, fun and tailored to each student."
-        },
-        "artists": {
-          "da": "Jacob Fischer Gypsy Trio, A Little Human!, Madame Machine, Mo Hippa Section, Hot Club de Pai, Kraftdyr",
-          "en": "Jacob Fischer Gypsy Trio, A Little Human!, Madame Machine, Mo Hippa Section, Hot Club de Pai, Kraftdyr"
         }
       },
       {
