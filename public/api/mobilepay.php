@@ -50,7 +50,7 @@ function mobilepay_price_arrow(string $offer, bool $english): string
         'proevetime' => ['300 kr. → 375 kr.', 'DKK 300 → DKK 375'],
         '5-lektioner' => ['1.500 kr. → 1.875 kr.', 'DKK 1,500 → DKK 1,875'],
         '10-lektioner' => ['2.850 kr. → 3.562,50 kr.', 'DKK 2,850 → DKK 3,562.50'],
-        'halvt-aar' => ['5.750 kr. → 7.187,50 kr.', 'DKK 5,750 → DKK 7,187.50'],
+        'halvt-aar' => ['5.650 kr. → 7.062,50 kr.', 'DKK 5,650 → DKK 7,062.50'],
         'proevetime-kampagne' => ['150 kr. → 187,50 kr.', 'DKK 150 → DKK 187.50'],
     ];
     $slug = mobilepay_product_slug($offer);

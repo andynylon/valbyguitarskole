@@ -434,8 +434,8 @@ function momsPriceLine(offer: string) {
     },
     {
       test: (value: string) => /halvt år|six months|\b20\b/i.test(value),
-      da: "5.750 kr. → 7.187,50 kr.",
-      en: "DKK 5,750 → DKK 7,187.50",
+      da: "5.650 kr. → 7.062,50 kr.",
+      en: "DKK 5,650 → DKK 7,062.50",
     },
     {
       test: (value: string) => /\b10\b/.test(value),
