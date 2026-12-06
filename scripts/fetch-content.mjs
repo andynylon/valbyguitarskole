@@ -113,6 +113,33 @@ function preferRepoTeachers(current, fallback) {
   }
 }
 
+function orderTeachersLikeRepo(current, fallback) {
+  const repoPeople = fallback?.teachers?.people
+  const currentPeople = current?.teachers?.people
+  if (!Array.isArray(repoPeople) || !Array.isArray(currentPeople) || !current?.teachers) return current
+  const rank = new Map()
+  repoPeople.forEach((person, index) => {
+    const name = teacherName(person)
+    if (name) rank.set(name.toLocaleLowerCase("da"), index)
+  })
+  if (rank.size === 0) return current
+  const people = currentPeople
+    .map((person, index) => ({ person, index }))
+    .sort((a, b) => {
+      const rankA = rank.get(teacherName(a.person).toLocaleLowerCase("da")) ?? 1000
+      const rankB = rank.get(teacherName(b.person).toLocaleLowerCase("da")) ?? 1000
+      return rankA - rankB || a.index - b.index
+    })
+    .map(({ person }) => person)
+  return {
+    ...current,
+    teachers: {
+      ...current.teachers,
+      people,
+    },
+  }
+}
+
 function fillMissing(current, fallback) {
   if (Array.isArray(current) && Array.isArray(fallback)) {
     if (isOfferList(current, fallback)) return fillOfferList(current, fallback)
@@ -138,7 +165,7 @@ function fillMissing(current, fallback) {
     if (!(key in next)) next[key] = value
     else next[key] = fillMissing(next[key], value)
   }
-  return preferRepoHeroVideo(preferRepoTeachers(next, fallback), fallback)
+  return preferRepoHeroVideo(orderTeachersLikeRepo(preferRepoTeachers(next, fallback), fallback), fallback)
 }
 
 export function mergePublishedContent(production, bundled) {

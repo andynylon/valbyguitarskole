@@ -122,6 +122,41 @@ function preferRepoTeachers<T>(current: T, fallback: T): T {
   } as T
 }
 
+function orderTeachersLikeRepo<T>(current: T, fallback: T): T {
+  if (!current || typeof current !== "object" || Array.isArray(current)) return current
+  if (!fallback || typeof fallback !== "object" || Array.isArray(fallback)) return current
+  const currentRecord = current as Record<string, unknown>
+  const fallbackRecord = fallback as Record<string, unknown>
+  const currentTeachers = currentRecord.teachers
+  const fallbackTeachers = fallbackRecord.teachers
+  if (!currentTeachers || typeof currentTeachers !== "object" || Array.isArray(currentTeachers)) return current
+  if (!fallbackTeachers || typeof fallbackTeachers !== "object" || Array.isArray(fallbackTeachers)) return current
+  const repoPeople = (fallbackTeachers as { people?: unknown }).people
+  const currentPeople = (currentTeachers as { people?: unknown }).people
+  if (!Array.isArray(repoPeople) || !Array.isArray(currentPeople)) return current
+  const rank = new Map<string, number>()
+  repoPeople.forEach((person, index) => {
+    const name = teacherName(person)
+    if (name) rank.set(name.toLocaleLowerCase("da"), index)
+  })
+  if (rank.size === 0) return current
+  const people = currentPeople
+    .map((person, index) => ({ person, index }))
+    .sort((a, b) => {
+      const rankA = rank.get(teacherName(a.person).toLocaleLowerCase("da")) ?? 1000
+      const rankB = rank.get(teacherName(b.person).toLocaleLowerCase("da")) ?? 1000
+      return rankA - rankB || a.index - b.index
+    })
+    .map(({ person }) => person)
+  return {
+    ...currentRecord,
+    teachers: {
+      ...(currentTeachers as Record<string, unknown>),
+      people,
+    },
+  } as T
+}
+
 export function fillMissingContent<T>(current: T, fallback: T): T {
   if (Array.isArray(current) && Array.isArray(fallback)) {
     if (isOfferList(current, fallback)) {
@@ -149,7 +184,7 @@ export function fillMissingContent<T>(current: T, fallback: T): T {
     if (!(key in next)) next[key] = value
     else next[key] = fillMissingContent(next[key], value)
   }
-  return preferRepoHeroVideo(preferRepoTeachers(next as T, fallback), fallback)
+  return preferRepoHeroVideo(orderTeachersLikeRepo(preferRepoTeachers(next as T, fallback), fallback), fallback)
 }
 
 export function isSiteContent(value: unknown): value is SiteContent {

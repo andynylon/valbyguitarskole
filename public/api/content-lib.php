@@ -107,7 +107,9 @@ function content_fill_missing(array $content): array
 
     $filled = content_fill_missing_keys($content, $defaults);
 
-    return content_use_repo_hero_video(content_use_repo_teachers($filled, $defaults), $defaults);
+    $withTeachers = content_order_teachers_like_repo(content_use_repo_teachers($filled, $defaults), $defaults);
+
+    return content_use_repo_hero_video($withTeachers, $defaults);
 }
 
 function content_teacher_name(array $person): string
@@ -192,6 +194,48 @@ function content_use_repo_teachers(array $content, array $defaults): array
     }
 
     $content['teachers']['people'] = $repoPeople;
+
+    return $content;
+}
+
+function content_order_teachers_like_repo(array $content, array $defaults): array
+{
+    $repoPeople = $defaults['teachers']['people'] ?? null;
+    $currentPeople = $content['teachers']['people'] ?? null;
+    if (!is_array($repoPeople) || !array_is_list($repoPeople) || !is_array($currentPeople) || !array_is_list($currentPeople)) {
+        return $content;
+    }
+    if (!isset($content['teachers']) || !is_array($content['teachers']) || array_is_list($content['teachers'])) {
+        return $content;
+    }
+
+    $rank = [];
+    foreach ($repoPeople as $index => $person) {
+        if (!is_array($person)) {
+            continue;
+        }
+        $name = content_teacher_name($person);
+        if ($name !== '') {
+            $rank[mb_strtolower($name, 'UTF-8')] = $index;
+        }
+    }
+    if ($rank === []) {
+        return $content;
+    }
+
+    $indexed = [];
+    foreach ($currentPeople as $index => $person) {
+        $indexed[] = ['index' => $index, 'person' => $person];
+    }
+    usort($indexed, function (array $left, array $right) use ($rank): int {
+        $leftName = is_array($left['person']) ? content_teacher_name($left['person']) : '';
+        $rightName = is_array($right['person']) ? content_teacher_name($right['person']) : '';
+        $leftRank = $rank[mb_strtolower($leftName, 'UTF-8')] ?? 1000;
+        $rightRank = $rank[mb_strtolower($rightName, 'UTF-8')] ?? 1000;
+
+        return $leftRank <=> $rightRank ?: $left['index'] <=> $right['index'];
+    });
+    $content['teachers']['people'] = array_column($indexed, 'person');
 
     return $content;
 }

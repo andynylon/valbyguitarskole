@@ -20,9 +20,20 @@ function WaveIcon() {
   return <div className="line-icon wave-icon">≈</div>
 }
 
+function SparkIcon() {
+  return (
+    <div className="line-icon spark-icon">
+      <i />
+      <i />
+      <i />
+      <i />
+    </div>
+  )
+}
+
 export function Audience() {
   const { content, tx } = useText()
-  const icons = [<ChordIcon />, <BoltIcon />, <WaveIcon />, <WaveIcon />]
+  const icons = [<ChordIcon />, <BoltIcon />, <WaveIcon />, <SparkIcon />]
   const audience = content.audience
 
   return (
