@@ -300,16 +300,16 @@
           "en": "Six months"
         },
         "price": {
-          "da": "5.750 kr.",
-          "en": "DKK 5,750"
+          "da": "5.650 kr.",
+          "en": "DKK 5,650"
         },
         "text": {
           "da": "Fast ugentlig tid og et personligt forløb gennem hele sæsonen.",
           "en": "A fixed weekly time and a personal course throughout the season."
         },
         "note": {
-          "da": "20 × 30 min. · Spar 250 kr.",
-          "en": "20 × 30 min. · Save DKK 250"
+          "da": "20 × 30 min. · Spar 350 kr.",
+          "en": "20 × 30 min. · Save DKK 350"
         },
         "tone": "green"
       }
@@ -539,19 +539,6 @@
         "quote": {
           "da": "Emil er en rigtig dygtig underviser, der meget bestemt hjælper mig med at opnå mine mål. Undervisningen foregår ud fra mine personlige interesser og musiksmag, hvilket gør undervisningen super motiverende!",
           "en": "Emil is a really skilled teacher who, with real determination, helps me achieve my goals. The lessons are based on my personal interests and musical taste, which makes the teaching super motivating!"
-        },
-        "date": {
-          "da": "",
-          "en": ""
-        },
-        "stars": 5
-      },
-      {
-        "name": "Anders Ekstrøm Nilou",
-        "reviewer": "Emily Daverne",
-        "quote": {
-          "da": "",
-          "en": ""
         },
         "date": {
           "da": "",

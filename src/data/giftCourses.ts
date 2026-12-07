@@ -8,7 +8,7 @@ export const giftCourses = [
     offer: "Halvt år",
     da: "En sæson på 20 lektioner",
     en: "A season of 20 lessons",
-    price: { da: "5.750 kr.", en: "DKK 5,750" },
+    price: { da: "5.650 kr.", en: "DKK 5,650" },
   },
 ] as const
 

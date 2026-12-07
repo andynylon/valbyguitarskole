@@ -20,22 +20,18 @@ export function Footer() {
         </p>
       </div>
       <div>
-        <p className="footer-label">{tx(footer.findUs)}</p>
-        <p>
-          {footer.address1}
-          <br />
-          {footer.address2}
-        </p>
-      </div>
-      <div>
         <p className="footer-label">{tx(footer.contact)}</p>
         <a href={`mailto:${footer.email}`}>{footer.email}</a>
         <a href={phoneHref}>{footer.phone}</a>
       </div>
       <div>
         <p className="footer-label">{tx(footer.follow)}</p>
-        <a href="#instagram">Instagram</a>
-        <a href="#facebook">Facebook</a>
+        <a href="https://www.instagram.com/valbyguitarskole/" target="_blank" rel="noopener noreferrer">
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61596442828243" target="_blank" rel="noopener noreferrer">
+          Facebook
+        </a>
         <p className="footer-newsletter-note">{tx(content.newsletter.hook)}</p>
         <button className="button button-light button-small footer-newsletter" onClick={openNewsletter}>
           {tx(content.newsletter.button)}
