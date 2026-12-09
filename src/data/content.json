@@ -359,8 +359,8 @@
       "en": "A gift card that keeps on playing"
     },
     "text": {
-      "da": "Vælg 5, 10 eller en sæson på 20 lektioner. Du betaler med MobilePay eller bankoverførsel, og vi sender gavekortet, når betalingen er gået ind.",
-      "en": "Choose 5, 10 or a season of 20 lessons. Pay by MobilePay or bank transfer, and we send the gift card once the payment has arrived."
+      "da": "Vælg 1, 5, 10 eller en sæson på 20 lektioner. Du betaler med MobilePay eller bankoverførsel, og vi sender gavekortet, når betalingen er gået ind.",
+      "en": "Choose 1, 5, 10 or a season of 20 lessons. Pay by MobilePay or bank transfer, and we send the gift card once the payment has arrived."
     },
     "button": {
       "da": "Køb gavekort",
@@ -759,8 +759,8 @@
       "en": "A Christmas gift card - Valby Guitar School"
     },
     "metaDescription": {
-      "da": "Giv guitarundervisning i julegave. Vælg 5, 10 eller en sæson på 20 lektioner hos Valby Guitarskole. Gavekortet sendes, når betalingen er gået ind.",
-      "en": "Give guitar lessons as a Christmas gift. Choose 5, 10 or a season of 20 lessons at Valby Guitar School. The gift card is sent once payment has arrived."
+      "da": "Giv guitarundervisning i julegave. Vælg 1, 5, 10 eller en sæson på 20 lektioner hos Valby Guitarskole. Gavekortet sendes, når betalingen er gået ind.",
+      "en": "Give guitar lessons as a Christmas gift. Choose 1, 5, 10 or a season of 20 lessons at Valby Guitar School. The gift card is sent once payment has arrived."
     },
     "navCampaign": {
       "da": "Jul",
@@ -799,8 +799,8 @@
       "en": "on."
     },
     "intro": {
-      "da": "Et gavekort til guitar, elguitar, bas eller ukulele hos Valby Guitarskole. Vælg 5, 10 eller en sæson på 20 lektioner. Vi sender kortet, når betalingen er gået ind - klar til at give videre.",
-      "en": "A gift card for guitar, electric guitar, bass or ukulele at Valby Guitar School. Choose 5, 10 or a season of 20 lessons. We send the card once payment has arrived - ready to pass on."
+      "da": "Et gavekort til guitar, elguitar, bas eller ukulele hos Valby Guitarskole. Vælg 1, 5, 10 eller en sæson på 20 lektioner. Vi sender kortet, når betalingen er gået ind - klar til at give videre.",
+      "en": "A gift card for guitar, electric guitar, bass or ukulele at Valby Guitar School. Choose 1, 5, 10 or a season of 20 lessons. We send the card once payment has arrived - ready to pass on."
     },
     "deadline": {
       "da": "Bestil senest juleaften, hvis gaven skal nå frem inden jul.",
@@ -860,8 +860,8 @@
       "en": "Choose a course"
     },
     "packagesTitle1": {
-      "da": "Tre gaver.",
-      "en": "Three gifts."
+      "da": "Fire gaver.",
+      "en": "Four gifts."
     },
     "packagesTitle2": {
       "da": "Samme skole.",
@@ -880,6 +880,13 @@
       "en": "Most given"
     },
     "packageCopy": [
+      {
+        "offer": "Prøvetime",
+        "text": {
+          "da": "Én lektion. En time til at mærke, om det fænger.",
+          "en": "One lesson. An hour to see whether it takes hold."
+        }
+      },
       {
         "offer": "5 lektioner",
         "text": {
@@ -921,8 +928,8 @@
           "en": "Choose a course"
         },
         "text": {
-          "da": "Vælg 5, 10 eller en sæson på 20 lektioner, og skriv hvem kortet er til.",
-          "en": "Choose 5, 10 or a season of 20 lessons, and write who the card is for."
+          "da": "Vælg 1, 5, 10 eller en sæson på 20 lektioner, og skriv hvem kortet er til.",
+          "en": "Choose 1, 5, 10 or a season of 20 lessons, and write who the card is for."
         }
       },
       {
