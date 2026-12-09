@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react"
 import { useBooking } from "@/context/BookingContext"
 import { useText } from "@/context/ContentContext"
 import { giftCoursePrice, giftCourses } from "@/data/giftCourses"
@@ -18,9 +17,7 @@ export function ChristmasPage() {
   const { openBooking } = useBooking()
   const christmas = content.christmas
   const { live, days } = useChristmasLive(christmas.until)
-  const featured = giftCourses.find((course) => course.offer === "10 lektioner") ?? giftCourses[1]
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [withSound, setWithSound] = useState(false)
+  const featured = giftCourses.find((course) => course.offer === "10 lektioner") ?? giftCourses[2]
   const packages = giftCourses.map((course) => {
     const copy = christmas.packageCopy.find((item) => item.offer === course.offer)
     const lesson = content.pricing.offers.find((item) => item.name.da === course.offer)
@@ -38,28 +35,6 @@ export function ChristmasPage() {
       : days === 0
         ? tx(christmas.lastDay)
         : `${days} ${tx(days === 1 ? christmas.day : christmas.days)}`
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (reduceMotion) {
-      video.pause()
-      return
-    }
-    video.muted = true
-    void video.play().catch(() => {})
-  }, [christmas.video])
-
-  function playWithSound() {
-    const video = videoRef.current
-    if (!video) return
-    video.loop = false
-    video.muted = false
-    video.currentTime = 0
-    void video.play()
-    setWithSound(true)
-  }
 
   return (
     <main id="top">
@@ -86,28 +61,6 @@ export function ChristmasPage() {
         </div>
         <div className="xmas-hero-visual">
           <div className="xmas-sun" />
-          <div className="xmas-frame">
-            <div className="xmas-video">
-              <video
-                ref={videoRef}
-                src={christmas.video}
-                muted
-                loop
-                playsInline
-                autoPlay
-                controls={withSound}
-                preload="metadata"
-                aria-label={tx(christmas.imageAlt)}
-              />
-              {!withSound && (
-                <button className="xmas-play" type="button" onClick={playWithSound}>
-                  <span aria-hidden="true">▶</span>
-                  {tx(christmas.play)}
-                </button>
-              )}
-            </div>
-            <span className="xmas-credit">{tx(christmas.photoCredit)}</span>
-          </div>
           <article className="xmas-voucher">
             <p>{tx(christmas.cardKicker)}</p>
             <h2>{tx(christmas.cardTitle)}</h2>
