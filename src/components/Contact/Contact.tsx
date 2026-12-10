@@ -28,7 +28,6 @@ export function Contact() {
             {tx(contact.button)} <Arrow />
           </button>
           <div className="contact-newsletter">
-            <p>{tx(content.newsletter.hook)}</p>
             <button className="button button-ghost" onClick={openNewsletter}>
               {tx(content.newsletter.button)}
             </button>

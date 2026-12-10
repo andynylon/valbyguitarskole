@@ -13,11 +13,15 @@ export function Footer() {
     <footer>
       <div className="footer-brand">
         <Logo onDark />
+      </div>
+      <div>
+        <p className="footer-label">{tx(footer.findUs)}</p>
         <p>
-          {tx(footer.tagline1)}
+          {footer.address1}
           <br />
-          {tx(footer.tagline2)}
+          {footer.address2}
         </p>
+        <p className="footer-home-note">{tx(footer.homeNote)}</p>
       </div>
       <div>
         <p className="footer-label">{tx(footer.contact)}</p>
@@ -32,7 +36,6 @@ export function Footer() {
         <a href="https://www.facebook.com/profile.php?id=61596442828243" target="_blank" rel="noopener noreferrer">
           Facebook
         </a>
-        <p className="footer-newsletter-note">{tx(content.newsletter.hook)}</p>
         <button className="button button-light button-small footer-newsletter" onClick={openNewsletter}>
           {tx(content.newsletter.button)}
         </button>
