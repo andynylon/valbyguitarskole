@@ -422,8 +422,8 @@
           "en": "Guitar"
         },
         "text": {
-          "da": "Hej! Mit navn er Jason Shooster, og jeg er professionel guitarist med over 25 års erfaring som musiker og knap 10 års erfaring som guitarunderviser. Jeg har en særlig passion for improvisationsmusik med fokus på jazz, swing og den tidlige bebop. Gennem årene har jeg dog også beskæftiget mig indgående med en række andre genrer, herunder funk, rock og soul. For mig er det vigtigste, at guitarundervisningen både er inspirerende, sjov og tilpasset den enkelte elev. Mit mål er at skabe et trygt og motiverende undervisningsmiljø, hvor du kan udvikle dig som guitarist og samtidig bevare glæden ved at spille musik.",
-          "en": "Hi! My name is Jason Shooster, and I am a professional guitarist with more than 25 years of experience as a musician and nearly 10 years as a guitar teacher. I have a particular passion for improvisation, with a focus on jazz, swing and early bebop. Over the years I have also worked in depth with other genres, including funk, rock and soul. What matters most to me is that guitar lessons are inspiring, fun and tailored to each student. My goal is to create a safe and motivating space where you can develop as a guitarist and keep the joy of playing."
+          "da": "Guitarist med over 25 års erfaring som musiker og knap 10 år som underviser. Jason underviser i jazz, swing og bebop, og også i rock, funk, pop og mere.",
+          "en": "A guitarist with more than 25 years as a musician and nearly 10 years of teaching. Jason teaches jazz, swing and bebop, and also rock, funk, pop and more."
         },
         "education": {
           "da": "Det Kongelige Musikkonservatoriet. University of Florida",
@@ -1032,11 +1032,15 @@
       "en": "A house for the neighbourhood."
     },
     "findUs": {
-      "da": "Find os",
-      "en": "Find us"
+      "da": "Herfra",
+      "en": "From here"
     },
-    "address1": "Valby Langgade 142",
+    "address1": "Eschrichtsvej 28",
     "address2": "2500 Valby",
+    "homeNote": {
+      "da": "I opstartsfasen kan vi komme hjem til eleverne og undervise der, hvis det foretrækkes.",
+      "en": "During the startup phase we can come to the students' homes and teach there, if that is preferred."
+    },
     "contact": {
       "da": "Kontakt",
       "en": "Contact"

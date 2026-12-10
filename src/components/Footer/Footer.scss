@@ -6,7 +6,7 @@ footer {
   color: $cream;
   padding: 68px clamp(24px, 7vw, 108px) 28px;
   display: grid;
-  grid-template-columns: 2fr repeat(2, 1fr);
+  grid-template-columns: 2fr repeat(3, 1fr);
   gap: 50px;
 
   a {
@@ -23,18 +23,16 @@ footer {
 
   @include mobile {
     grid-template-columns: 1fr 1fr;
+
+    > div:last-of-type {
+      grid-column: 1 / -1;
+    }
   }
 }
 
 .footer-brand {
-  > p {
-    font-size: 12px;
-    line-height: 1.8;
-    color: rgb(245 238 221 / 63%);
-  }
-
   .logo {
-    margin-bottom: 25px;
+    margin-bottom: 0;
   }
 
   @include mobile {
@@ -57,12 +55,12 @@ footer div > p:not(.footer-label) {
   font-weight: 700;
 }
 
-.footer-newsletter-note {
-  margin-top: 16px;
+.footer-home-note {
+  margin-top: 14px;
 }
 
 .footer-newsletter {
-  margin-top: 12px;
+  margin-top: 18px;
 }
 
 .copyright {
