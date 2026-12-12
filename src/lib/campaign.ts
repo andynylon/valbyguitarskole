@@ -1,8 +1,17 @@
 import { useEffect, useState } from "react"
 
+function cleanPath(path: string) {
+  return path.split("?")[0].replace(/\/+$/, "") || "/"
+}
+
 export function isCampaignPath(path: string) {
-  const clean = path.split("?")[0].replace(/\/+$/, "") || "/"
+  const clean = cleanPath(path)
   return clean === "/jul" || clean === "/christmas"
+}
+
+export function isCoursesPath(path: string) {
+  const clean = cleanPath(path)
+  return clean === "/kurser" || clean === "/courses"
 }
 
 export function christmasIsCurrent(until: string, now = Date.now()) {

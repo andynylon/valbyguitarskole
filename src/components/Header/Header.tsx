@@ -6,7 +6,7 @@ import { Arrow } from "@/components/icons/Arrow"
 import { Logo } from "@/components/Logo/Logo"
 import "./Header.scss"
 
-export function Header({ campaign = false }: { campaign?: boolean }) {
+export function Header({ campaign = false, courses = false }: { campaign?: boolean; courses?: boolean }) {
   const { language, setLanguage, t } = useLanguage()
   const { content, tx } = useText()
   const { openBooking } = useBooking()
@@ -19,7 +19,12 @@ export function Header({ campaign = false }: { campaign?: boolean }) {
         { href: "#priser", label: tx(content.christmas.navLessons) },
         { href: "/", label: tx(content.christmas.navSchool) },
       ]
-    : [
+    : courses
+      ? [
+          { href: "#kurser", label: tx(content.nav.courses) },
+          { href: "/", label: tx(content.courses.navSchool) },
+        ]
+      : [
         { href: "#undervisning", label: tx(content.nav.lessons) },
         { href: "#priser", label: tx(content.nav.pricing) },
         { href: "#undervisere", label: tx(content.nav.teachers) },
@@ -63,13 +68,15 @@ export function Header({ campaign = false }: { campaign?: boolean }) {
           onClick={() => {
             if (campaign) {
               document.querySelector("#gavekort")?.scrollIntoView({ behavior: "smooth" })
+            } else if (courses) {
+              document.querySelector("#kurser")?.scrollIntoView({ behavior: "smooth" })
             } else {
               openBooking(tx(content.contact.bookingName))
             }
             closeMenu()
           }}
         >
-          {campaign ? tx(content.christmas.button) : tx(content.nav.book)} <Arrow />
+          {campaign ? tx(content.christmas.button) : courses ? tx(content.courses.see) : tx(content.nav.book)} <Arrow />
         </button>
       </nav>
       <button

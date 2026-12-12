@@ -30,6 +30,17 @@ fs.writeFileSync(
   apply(shell, christmasHtml, content.christmas.metaTitle.da, content.christmas.metaDescription.da),
 )
 
+const coursesHtml = render("/kurser")
+if (!coursesHtml.includes("Ikke for begyndere")) {
+  throw new Error("Prerender did not include the courses page")
+}
+const coursesDir = path.join(root, "dist/kurser")
+fs.mkdirSync(coursesDir, { recursive: true })
+fs.writeFileSync(
+  path.join(coursesDir, "index.html"),
+  apply(shell, coursesHtml, content.courses.metaTitle.da, content.courses.metaDescription.da),
+)
+
 function apply(template, appHtml, title, description) {
   let html = template.replace(marker, `<div id="root">${appHtml}</div>`)
   html = replaceTag(html, "title", title)

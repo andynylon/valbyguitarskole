@@ -31,6 +31,10 @@
       "da": "Kontakt",
       "en": "Contact"
     },
+    "courses": {
+      "da": "Kurser",
+      "en": "Courses"
+    },
     "book": {
       "da": "Book en prøvetime",
       "en": "Book a trial lesson"
@@ -408,6 +412,10 @@
       "da": "På scenen",
       "en": "On stage"
     },
+    "placesLabel": {
+      "da": "Spillet i",
+      "en": "Played in"
+    },
     "note": {
       "da": "Du kan ikke vælge en bestemt underviser. Erfarne elever kan undervejs prøve forskellige undervisere og hente ny inspiration.",
       "en": "You cannot choose a specific teacher. Experienced students can try different teachers along the way and find new inspiration."
@@ -436,6 +444,10 @@
         "artists": {
           "da": "Jacob Fischer Gypsy Trio, A Little Human!, Madame Machine, Mo Hippa Section, Hot Club de Pai, Kraftdyr",
           "en": "Jacob Fischer Gypsy Trio, A Little Human!, Madame Machine, Mo Hippa Section, Hot Club de Pai, Kraftdyr"
+        },
+        "places": {
+          "da": "Thailand, Cambodja, Japan, Indien, Danmark, Tyskland, Belgien, Frankrig, Grækenland og USA.",
+          "en": "Thailand, Cambodia, Japan, India, Denmark, Germany, Belgium, France, Greece and the States."
         }
       },
       {
@@ -459,8 +471,12 @@
           "en": "Over 20 years of experience teaching bass, guitar, ensemble playing, theory and music production."
         },
         "artists": {
-          "da": "George Garzone Dynamo Trio, Carl Winther trio, Bo Evers, Gypsy Vendetta m.fl.",
-          "en": "George Garzone Dynamo Trio, Carl Winther trio, Bo Evers, Gypsy Vendetta m.fl."
+          "da": "George Garzone Dynamo Trio, Carl Winther trio, Bo Evers, Gypsy Vendetta, Bogfinkevej, Rasmus Nøhr m.fl.",
+          "en": "George Garzone Dynamo Trio, Carl Winther trio, Bo Evers, Gypsy Vendetta, Bogfinkevej, Rasmus Nøhr and others."
+        },
+        "places": {
+          "da": "Danmark, Grækenland, New York, Sverige, Island, Tjekkiet og Frankrig.",
+          "en": "Denmark, Greece, New York, Sweden, Iceland, the Czech Republic and France."
         }
       },
       {
@@ -486,6 +502,10 @@
         "artists": {
           "da": "Gypsy Vendetta, Bo Evers, Cosmic Rabbitholes, Hammer of the Gods, Stefan Grabowski",
           "en": "Gypsy Vendetta, Bo Evers, Cosmic Rabbitholes, Hammer of the Gods, Stefan Grabowski"
+        },
+        "places": {
+          "da": "Danmark, Sverige, Norge, Tyskland, Frankrig, Italien og Kina.",
+          "en": "Denmark, Sweden, Norway, Germany, France, Italy and China."
         }
       },
       {
@@ -511,6 +531,10 @@
         "artists": {
           "da": "George Ezra, Silas Bjerregård",
           "en": "The list of artists goes here."
+        },
+        "places": {
+          "da": "Verdensturnéer med George Ezra: Sydamerika, Nordamerika, Australien, Asien og Europa.",
+          "en": "Worldwide tours with George Ezra: South America, North America, Australia, Asia and Europe."
         }
       }
     ]
@@ -1021,6 +1045,196 @@
       "da": "Luk",
       "en": "Close"
     }
+  },
+  "courses": {
+    "metaTitle": {
+      "da": "Kurser - Valby Guitarskole",
+      "en": "Courses - Valby Guitar School"
+    },
+    "metaDescription": {
+      "da": "Lær gypsy jazz, funk eller country på hold. Fem lektioner med 3-6 elever hos Valby Guitarskole.",
+      "en": "Learn gypsy jazz, funk or country in a group. Five lessons with 3-6 students at Valby Guitar School."
+    },
+    "navSchool": {
+      "da": "Skolen",
+      "en": "The school"
+    },
+    "see": {
+      "da": "Se forløbene",
+      "en": "See the courses"
+    },
+    "eyebrow": {
+      "da": "Holdundervisning",
+      "en": "Group courses"
+    },
+    "titleLine1": {
+      "da": "Lær en stil",
+      "en": "Learn a style"
+    },
+    "titleLine2": {
+      "da": "sammen.",
+      "en": "together."
+    },
+    "intro": {
+      "da": "Korte forløb på hold. Fem lektioner, og tre til seks elever, der mødes om én stil og spiller den, til den sidder.",
+      "en": "Short group courses. Five lessons, and three to six students who meet around one style and play it until it sits."
+    },
+    "facts": [
+      {
+        "da": "5 lektioner",
+        "en": "5 lessons"
+      },
+      {
+        "da": "3-6 elever",
+        "en": "3-6 students"
+      },
+      {
+        "da": "Én stil ad gangen",
+        "en": "One style at a time"
+      }
+    ],
+    "signup": {
+      "da": "Tilmeld holdet",
+      "en": "Join the group"
+    },
+    "forLabel": {
+      "da": "Hvem det er til",
+      "en": "Who it is for"
+    },
+    "learnLabel": {
+      "da": "Det I arbejder med",
+      "en": "What you work on"
+    },
+    "practicalLabel": {
+      "da": "Praktisk",
+      "en": "Practical"
+    },
+    "formIntro": {
+      "da": "Et hold med 3-6 elever og fem lektioner. Udfyld dine oplysninger, så finder vi en tid. Du betaler først, når tiden er aftalt.",
+      "en": "A group of 3-6 students and five lessons. Fill in your details and we will find a time. You only pay once a time has been agreed."
+    },
+    "list": [
+      {
+        "bookingName": {
+          "da": "Kursus · Gypsy jazz",
+          "en": "Course · Gypsy jazz"
+        },
+        "title": {
+          "da": "Lær at spille gypsy jazz",
+          "en": "Learn to play gypsy jazz"
+        },
+        "level": {
+          "da": "Ikke for begyndere",
+          "en": "Not for beginners"
+        },
+        "summary": {
+          "da": "La pompe, akkorder og korte soloer i Django-traditionen. For dig, der allerede kan spille.",
+          "en": "La pompe, chords and short solos in the Django tradition. For you, if you already play."
+        },
+        "who": {
+          "da": "Du kan skifte akkorder i tempo og har spillet noget tid. Forløbet starter ikke ved de første greb.",
+          "en": "You can change chords in time and have been playing for a while. The course does not start with the first shapes."
+        },
+        "learn": [
+          {
+            "da": "Den gypsy-jazz-rytme, der kaldes la pompe",
+            "en": "The gypsy jazz rhythm called la pompe"
+          },
+          {
+            "da": "Akkorder, der bærer melodien: dur, mol og dominante",
+            "en": "Chords that carry the melody: major, minor and dominant"
+          },
+          {
+            "da": "Enkle soloer og melodier, så du kan spille med i en rundgang",
+            "en": "Simple solos and melodies, so you can take a turn in the form"
+          }
+        ],
+        "practical": {
+          "da": "Fem lektioner på et hold med 3-6 elever. Akustisk guitar.",
+          "en": "Five lessons in a group of 3-6 students. Acoustic guitar."
+        }
+      },
+      {
+        "bookingName": {
+          "da": "Kursus · Funk",
+          "en": "Course · Funk"
+        },
+        "title": {
+          "da": "Lær at spille funk",
+          "en": "Learn to play funk"
+        },
+        "level": {
+          "da": "Når akkorderne sidder",
+          "en": "Once the chords are in place"
+        },
+        "summary": {
+          "da": "Groove, sekstendedele og akkorder, der sidder i lommen. For dig, der kan skifte greb og vil have mere rytme.",
+          "en": "Groove, sixteenth notes and chords that sit in the pocket. For you, if you can change shapes and want more rhythm."
+        },
+        "who": {
+          "da": "Du kan allerede nogle akkorder og vil lære at spille dem med groove. Leder du stadig efter de første greb, passer den almindelige undervisning bedre.",
+          "en": "You already know some chords and want to play them with groove. If you are still finding the first shapes, regular lessons are a better fit."
+        },
+        "learn": [
+          {
+            "da": "Sekstendedelsrytme og et fast groove",
+            "en": "Sixteenth-note rhythm and a steady groove"
+          },
+          {
+            "da": "Akkorder, der hugger kort og giver plads",
+            "en": "Chords that stab short and leave space"
+          },
+          {
+            "da": "Riffs, du kan spille med et band eller en indspilning",
+            "en": "Riffs you can play with a band or a recording"
+          }
+        ],
+        "practical": {
+          "da": "Fem lektioner på et hold med 3-6 elever. Elguitar passer bedst.",
+          "en": "Five lessons in a group of 3-6 students. Electric guitar fits best."
+        }
+      },
+      {
+        "bookingName": {
+          "da": "Kursus · Country",
+          "en": "Course · Country"
+        },
+        "title": {
+          "da": "Lær at spille country",
+          "en": "Learn to play country"
+        },
+        "level": {
+          "da": "Når akkorderne sidder",
+          "en": "Once the chords are in place"
+        },
+        "summary": {
+          "da": "Åbne akkorder, basgange og den stødige country-rytme. For dig, der kan skifte greb og vil have sangen til at hænge sammen.",
+          "en": "Open chords, bass runs and the steady country rhythm. For you, if you can change shapes and want the song to hold together."
+        },
+        "who": {
+          "da": "Du kan de almindelige åbne akkorder og vil have country til at sidde i hånden. Forløbet bygger videre. Det starter ikke forfra.",
+          "en": "You know the usual open chords and want country to sit in your hands. The course builds on that. It does not start over."
+        },
+        "learn": [
+          {
+            "da": "Boom-chick og en rolig, stødende rytme",
+            "en": "Boom-chick and a calm, bouncing rhythm"
+          },
+          {
+            "da": "Basgange mellem akkorderne",
+            "en": "Bass runs between the chords"
+          },
+          {
+            "da": "Enkle melodier og fills, så sangen hænger sammen",
+            "en": "Simple melodies and fills, so the song hangs together"
+          }
+        ],
+        "practical": {
+          "da": "Fem lektioner på et hold med 3-6 elever. Akustisk guitar.",
+          "en": "Five lessons in a group of 3-6 students. Acoustic guitar."
+        }
+      }
+    ]
   },
   "footer": {
     "tagline1": {

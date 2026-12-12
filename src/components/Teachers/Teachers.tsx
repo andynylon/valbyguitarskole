@@ -104,6 +104,10 @@ export function Teachers() {
                 <dt>{tx(teachers.liveLabel)}</dt>
                 <dd>{tx(person.artists)}</dd>
               </div>
+              <div>
+                <dt>{tx(teachers.placesLabel)}</dt>
+                <dd>{tx(person.places)}</dd>
+              </div>
             </dl>
           </article>
         ))}
