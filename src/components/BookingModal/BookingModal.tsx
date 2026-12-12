@@ -21,6 +21,10 @@ export function BookingModal() {
 
   const groupNames = content.pricing.group.bookingName
   const groupOffer = selectedOffer === groupNames.da || selectedOffer === groupNames.en
+  const courseItem =
+    content.courses.list.find(
+      (course) => course.bookingName.da === selectedOffer || course.bookingName.en === selectedOffer,
+    ) ?? null
 
   useEffect(() => {
     setStudentChoice("")
@@ -73,6 +77,7 @@ export function BookingModal() {
           phone: form.get("phone"),
           student,
           classSize: chosenClass === 2 || chosenClass === 3 ? chosenClass : 1,
+          courseGroup: Boolean(courseItem),
           instrument: form.get("instrument"),
           rental: form.get("rental") === "yes",
           newsletter: newsletter || form.get("newsletter") === "yes",
@@ -155,7 +160,9 @@ export function BookingModal() {
                   ? tx(content.campaign.formTitle)
                   : giftCard
                     ? t("Bestil et gavekort", "Order a gift card")
-                    : `${t("Book", "Book")} ${selectedOffer?.toLowerCase()}`}
+                    : courseItem
+                      ? tx(courseItem.title)
+                      : `${t("Book", "Book")} ${selectedOffer?.toLowerCase()}`}
             </h2>
             <p className="modal-intro">
               {newsletter
@@ -167,9 +174,11 @@ export function BookingModal() {
                         "Vælg et forløb, en modtager og en kort hilsen. Du får en mail med betalingsoplysninger. Gavekortet sendes, når betalingen er gået ind.",
                         "Choose a course, a recipient and a short greeting. You will get an email with payment details. The gift card is sent once the payment has arrived.",
                       )
-                    : groupOffer
-                      ? tx(content.pricing.group.formIntro)
-                      : t(
+                    : courseItem
+                      ? tx(content.courses.formIntro)
+                      : groupOffer
+                        ? tx(content.pricing.group.formIntro)
+                        : t(
                         "Udfyld dine oplysninger, så kontakter vi dig og finder den helt rigtige løsning. Du betaler først, når tiden er aftalt.",
                         "Fill in your details and we will contact you to find the right solution. You only pay once a time has been agreed.",
                       )}

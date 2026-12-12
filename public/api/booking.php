@@ -47,6 +47,7 @@ $message = note_field($payload, 'message', 1000);
 $language = field($payload, 'language', 2) === 'en' ? 'en' : 'da';
 $gift = !$signup && gift_is_offer($offer);
 $classSize = booking_class_size($payload, $signup, $gift);
+$courseGroup = !$signup && !$gift && (($payload['courseGroup'] ?? false) === true);
 $offer = booking_with_class($offer, $classSize, $language);
 $newsletter = $signup || (($payload['newsletter'] ?? false) === true);
 $rental = !$signup && (($payload['rental'] ?? false) === true);
@@ -90,7 +91,7 @@ $configFile = dirname(__DIR__, 2) . '/private/mail-config.php';
 $config = is_file($configFile) ? require $configFile : null;
 if (is_array($config) && isset($config['username'], $config['password'], $config['from'], $config['to'])) {
     $subject = $signup ? 'Ny tilmelding til nyhedsbrev' : (($gift ? 'Nyt gavekort: ' : 'Ny forespørgsel: ') . $offer);
-    $body = enquiryMail($gift, $offer, $name, $email, $phone, $student, $instrument, $rental, $recipient, $greeting, $enquiryId, $newsletter, $classSize, $message, $moms);
+    $body = enquiryMail($gift, $offer, $name, $email, $phone, $student, $instrument, $rental, $recipient, $greeting, $enquiryId, $newsletter, $classSize, $message, $moms, $courseGroup);
 
     try {
         $from = (string) $config['from'];
@@ -150,7 +151,8 @@ function enquiryMail(
     bool $newsletter,
     int $classSize,
     string $message,
-    bool $moms = false
+    bool $moms = false,
+    bool $courseGroup = false
 ): string {
     $sans = mail_sans();
     $labelStyle = 'padding:10px 18px 10px 0;border-bottom:1px solid #e3ebe8;font-family:' . $sans . ';font-size:12px;line-height:1.4;letter-spacing:0.04em;text-transform:uppercase;color:#45645c;vertical-align:top;';
@@ -167,7 +169,7 @@ function enquiryMail(
         $rows[] = ['Detalje', mail_esc($detail)];
     }
     if (!$gift && $offer !== 'Nyhedsbrev') {
-        $rows[] = ['Undervisning', booking_class_mail_label($classSize)];
+        $rows[] = ['Undervisning', $courseGroup ? 'Hold · 3-6 elever · 5 lektioner' : booking_class_mail_label($classSize)];
     }
     if ($instrument !== '') {
         $rows[] = ['Instrument', mail_esc($instrument)];

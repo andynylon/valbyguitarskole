@@ -47,18 +47,26 @@ export function useText() {
   return { content, tx, language }
 }
 
-export function DocumentMeta({ campaign = false }: { campaign?: boolean }) {
+export function DocumentMeta({ page = "home" }: { page?: "home" | "campaign" | "courses" }) {
   const { language } = useLanguage()
   const content = useContent()
 
   useEffect(() => {
-    const title = campaign ? content.christmas.metaTitle[language] : content.meta.title[language]
-    const description = campaign
-      ? content.christmas.metaDescription[language]
-      : content.meta.description[language]
+    const title =
+      page === "campaign"
+        ? content.christmas.metaTitle[language]
+        : page === "courses"
+          ? content.courses.metaTitle[language]
+          : content.meta.title[language]
+    const description =
+      page === "campaign"
+        ? content.christmas.metaDescription[language]
+        : page === "courses"
+          ? content.courses.metaDescription[language]
+          : content.meta.description[language]
     document.title = title
     document.querySelector('meta[name="description"]')?.setAttribute("content", description)
-  }, [campaign, content, language])
+  }, [page, content, language])
 
   return null
 }
