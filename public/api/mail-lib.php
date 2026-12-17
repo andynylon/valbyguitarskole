@@ -23,7 +23,7 @@ function mail_config(): ?array
     return $config;
 }
 
-function mail_send(string $to, string $replyTo, string $subject, string $body, bool $autoReply = false, string $contentType = 'text/plain', array $inline = []): void
+function mail_send(string $to, string $replyTo, string $subject, string $body, bool $autoReply = false, string $contentType = 'text/plain', array $inline = [], array $attachments = []): void
 {
     $config = mail_config();
     if ($config === null) {
@@ -32,7 +32,7 @@ function mail_send(string $to, string $replyTo, string $subject, string $body, b
 
     $socket = smtpConnect($config);
     try {
-        smtpDeliver($socket, (string) $config['from'], $to, $replyTo, $subject, $body, $autoReply, $contentType, $inline);
+        smtpDeliver($socket, (string) $config['from'], $to, $replyTo, $subject, $body, $autoReply, $contentType, $inline, $attachments);
         try {
             smtpCommand($socket, 'QUIT', 221);
         } catch (Throwable $error) {
@@ -86,12 +86,20 @@ function smtpConnect(array $config)
     return $socket;
 }
 
-function smtpDeliver($socket, string $from, string $to, string $replyTo, string $subject, string $body, bool $autoReply, string $contentType = 'text/plain', array $inline = []): void
+function smtpDeliver($socket, string $from, string $to, string $replyTo, string $subject, string $body, bool $autoReply, string $contentType = 'text/plain', array $inline = [], array $attachments = []): void
 {
     smtpCommand($socket, 'MAIL FROM:<' . $from . '>', 250);
     smtpCommand($socket, 'RCPT TO:<' . $to . '>', 250);
     smtpCommand($socket, 'DATA', 354);
 
+    $message = mail_message($from, $to, $replyTo, $subject, $body, $autoReply, $contentType, $inline, $attachments);
+    $message = preg_replace('/^\./m', '..', $message) ?? $message;
+    fwrite($socket, $message . "\r\n.\r\n");
+    smtpExpect($socket, 250);
+}
+
+function mail_message(string $from, string $to, string $replyTo, string $subject, string $body, bool $autoReply, string $contentType, array $inline, array $attachments): string
+{
     $headers = [
         'From: Valby Guitarskole <' . $from . '>',
         'To: <' . $to . '>',
@@ -103,38 +111,89 @@ function smtpDeliver($socket, string $from, string $to, string $replyTo, string 
         $headers[] = 'Auto-Submitted: auto-replied';
     }
 
-    if ($inline === []) {
-        $headers[] = 'Content-Type: ' . $contentType . '; charset=UTF-8';
-        $headers[] = 'Content-Transfer-Encoding: base64';
-        $headers[] = '';
-        $headers[] = trim(chunk_split(base64_encode($body), 76, "\r\n"));
-    } else {
-        $boundary = 'mp_' . bin2hex(random_bytes(8));
-        $headers[] = 'Content-Type: multipart/related; boundary="' . $boundary . '"';
-        $headers[] = '';
-        $headers[] = '--' . $boundary;
-        $headers[] = 'Content-Type: text/html; charset=UTF-8';
-        $headers[] = 'Content-Transfer-Encoding: base64';
-        $headers[] = '';
-        $headers[] = trim(chunk_split(base64_encode($body), 76, "\r\n"));
-        foreach ($inline as $image) {
-            $cid = preg_replace('/[^A-Za-z0-9._-]/', '', (string) ($image['cid'] ?? 'image')) ?? 'image';
-            $data = (string) ($image['data'] ?? '');
-            $headers[] = '--' . $boundary;
-            $headers[] = 'Content-Type: image/png';
-            $headers[] = 'Content-Transfer-Encoding: base64';
-            $headers[] = 'Content-ID: <' . $cid . '>';
-            $headers[] = 'Content-Disposition: inline; filename="' . $cid . '.png"';
-            $headers[] = '';
-            $headers[] = trim(chunk_split(base64_encode($data), 76, "\r\n"));
-        }
-        $headers[] = '--' . $boundary . '--';
+    $html = mail_encoded_part('text/html; charset=UTF-8', $body);
+    if ($contentType !== 'text/html') {
+        $html = mail_encoded_part($contentType . '; charset=UTF-8', $body);
     }
 
-    $message = implode("\r\n", $headers);
-    $message = preg_replace('/^\./m', '..', $message) ?? $message;
-    fwrite($socket, $message . "\r\n.\r\n");
-    smtpExpect($socket, 250);
+    if ($inline === [] && $attachments === []) {
+        array_push($headers, ...$html);
+
+        return implode("\r\n", $headers);
+    }
+
+    $related = 'mp_' . bin2hex(random_bytes(8));
+    $relatedLines = ['--' . $related];
+    array_push($relatedLines, ...$html);
+    foreach ($inline as $image) {
+        $cid = preg_replace('/[^A-Za-z0-9._-]/', '', (string) ($image['cid'] ?? 'image')) ?? 'image';
+        $relatedLines[] = '--' . $related;
+        $relatedLines[] = 'Content-Type: image/png';
+        $relatedLines[] = 'Content-Transfer-Encoding: base64';
+        $relatedLines[] = 'Content-ID: <' . $cid . '>';
+        $relatedLines[] = 'Content-Disposition: inline; filename="' . $cid . '.png"';
+        $relatedLines[] = '';
+        $relatedLines[] = mail_base64((string) ($image['data'] ?? ''));
+    }
+    $relatedLines[] = '--' . $related . '--';
+    $relatedBody = implode("\r\n", $relatedLines);
+
+    if ($attachments === []) {
+        $headers[] = 'Content-Type: multipart/related; boundary="' . $related . '"';
+        $headers[] = '';
+        $headers[] = $relatedBody;
+
+        return implode("\r\n", $headers);
+    }
+
+    $mixed = 'mx_' . bin2hex(random_bytes(8));
+    $headers[] = 'Content-Type: multipart/mixed; boundary="' . $mixed . '"';
+    $headers[] = '';
+    $headers[] = '--' . $mixed;
+    if ($inline === []) {
+        array_push($headers, ...$html);
+    } else {
+        $headers[] = 'Content-Type: multipart/related; boundary="' . $related . '"';
+        $headers[] = '';
+        $headers[] = $relatedBody;
+    }
+    foreach ($attachments as $file) {
+        if (!is_array($file)) {
+            continue;
+        }
+        $filename = preg_replace('/[^A-Za-z0-9._-]/', '', (string) ($file['filename'] ?? 'file.bin')) ?? 'file.bin';
+        if ($filename === '') {
+            $filename = 'file.bin';
+        }
+        $type = (string) ($file['type'] ?? 'application/octet-stream');
+        if (preg_match('#^[A-Za-z0-9.+-]+/[A-Za-z0-9.+-]+$#', $type) !== 1) {
+            $type = 'application/octet-stream';
+        }
+        $headers[] = '--' . $mixed;
+        $headers[] = 'Content-Type: ' . $type . '; name="' . $filename . '"';
+        $headers[] = 'Content-Transfer-Encoding: base64';
+        $headers[] = 'Content-Disposition: attachment; filename="' . $filename . '"';
+        $headers[] = '';
+        $headers[] = mail_base64((string) ($file['data'] ?? ''));
+    }
+    $headers[] = '--' . $mixed . '--';
+
+    return implode("\r\n", $headers);
+}
+
+function mail_encoded_part(string $contentType, string $body): array
+{
+    return [
+        'Content-Type: ' . $contentType,
+        'Content-Transfer-Encoding: base64',
+        '',
+        mail_base64($body),
+    ];
+}
+
+function mail_base64(string $data): string
+{
+    return trim(chunk_split(base64_encode($data), 76, "\r\n"));
 }
 
 function smtpCommand($socket, string $command, int $expected): void
@@ -233,11 +292,11 @@ function mail_parts(array $extra = []): array
     return $parts;
 }
 
-function mail_shell(string $lang, string $inner): string
+function mail_shell(string $lang, string $inner, bool $ornament = true): string
 {
     $lang = $lang === 'en' ? 'en' : 'da';
     $sans = mail_sans();
-    $circle = mail_circle_png() === ''
+    $circle = !$ornament || mail_circle_png() === ''
         ? ''
         : '<tr><td align="right" style="padding:0 0 28px;line-height:0;font-size:0;">'
             . '<img src="cid:sun-circle" width="168" height="168" alt="" style="display:block;width:168px;height:168px;border:0;">'
@@ -249,6 +308,8 @@ function mail_shell(string $lang, string $inner): string
     return '<!DOCTYPE html><html lang="' . $lang . '"><head>'
         . '<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">'
         . '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        . '<meta name="color-scheme" content="light">'
+        . '<meta name="supported-color-schemes" content="light">'
         . '<link rel="preconnect" href="https://fonts.googleapis.com">'
         . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">'
