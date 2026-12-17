@@ -48,14 +48,14 @@ export const offers: Offer[] = [
   },
   {
     name: { da: "Halvt år", en: "Six months" },
-    price: { da: "5.750 kr.", en: "DKK 5,750" },
+    price: { da: "5.650 kr.", en: "DKK 5,650" },
     text: {
       da: "Fast ugentlig tid og et personligt forløb gennem hele sæsonen.",
       en: "A fixed weekly time and a personal course throughout the season.",
     },
     note: {
-      da: "20 × 30 min. · Spar 250 kr.",
-      en: "20 × 30 min. · Save DKK 250",
+      da: "20 × 30 min. · Spar 350 kr.",
+      en: "20 × 30 min. · Save DKK 350",
     },
     tone: "green",
   },

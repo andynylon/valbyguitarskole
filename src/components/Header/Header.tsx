@@ -6,20 +6,26 @@ import { Arrow } from "@/components/icons/Arrow"
 import { Logo } from "@/components/Logo/Logo"
 import "./Header.scss"
 
-export function Header() {
+export function Header({ campaign = false }: { campaign?: boolean }) {
   const { language, setLanguage, t } = useLanguage()
   const { content, tx } = useText()
   const { openBooking } = useBooking()
   const [menuOpen, setMenuOpen] = useState(false)
   const english = language === "en"
 
-  const links = [
-    { href: "#undervisning", label: tx(content.nav.lessons) },
-    { href: "#priser", label: tx(content.nav.pricing) },
-    { href: "#undervisere", label: tx(content.nav.teachers) },
-    { href: "#om", label: tx(content.nav.about) },
-    { href: "#kontakt", label: tx(content.nav.contact) },
-  ]
+  const links = campaign
+    ? [
+        { href: "#gavekort", label: tx(content.christmas.navGift) },
+        { href: "#priser", label: tx(content.christmas.navLessons) },
+        { href: "/", label: tx(content.christmas.navSchool) },
+      ]
+    : [
+        { href: "#undervisning", label: tx(content.nav.lessons) },
+        { href: "#priser", label: tx(content.nav.pricing) },
+        { href: "#undervisere", label: tx(content.nav.teachers) },
+        { href: "#om", label: tx(content.nav.about) },
+        { href: "#kontakt", label: tx(content.nav.contact) },
+      ]
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -55,11 +61,15 @@ export function Header() {
         <button
           className="button button-small nav-cta"
           onClick={() => {
-            openBooking(tx(content.contact.bookingName))
+            if (campaign) {
+              document.querySelector("#gavekort")?.scrollIntoView({ behavior: "smooth" })
+            } else {
+              openBooking(tx(content.contact.bookingName))
+            }
             closeMenu()
           }}
         >
-          {tx(content.nav.book)} <Arrow />
+          {campaign ? tx(content.christmas.button) : tx(content.nav.book)} <Arrow />
         </button>
       </nav>
       <button

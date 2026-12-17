@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import { useBooking } from "@/context/BookingContext"
 import { useText } from "@/context/ContentContext"
 import { Arrow } from "@/components/icons/Arrow"
@@ -10,18 +10,6 @@ export function Hero() {
   const hero = content.hero
   const videoRef = useRef<HTMLVideoElement>(null)
   const [withSound, setWithSound] = useState(false)
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (reduceMotion) {
-      video.pause()
-      return
-    }
-    video.muted = true
-    void video.play().catch(() => {})
-  }, [hero.video])
 
   function playWithSound() {
     const video = videoRef.current
@@ -55,14 +43,12 @@ export function Hero() {
       <div className="hero-visual">
         <div className="sun-shape" />
         <div className="photo-frame">
-          <div className="welcome-video">
+          <div className={`welcome-video${withSound ? " is-playing" : ""}`}>
             <video
               ref={videoRef}
-              src={hero.video}
-              muted
-              loop
+              src={encodeURI(hero.video)}
+              poster="/video/welcome-splash.jpg"
               playsInline
-              autoPlay
               controls={withSound}
               preload="metadata"
               aria-label={tx(hero.imageAlt)}
@@ -75,12 +61,6 @@ export function Hero() {
             )}
           </div>
           <span className="photo-credit">{tx(hero.photoCredit)}</span>
-        </div>
-        <div className="hand-note">
-          <span>♪</span>
-          {tx(hero.noteLine1)}
-          <br />
-          {tx(hero.noteLine2)}
         </div>
       </div>
     </section>

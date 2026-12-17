@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Arrow } from "@/components/icons/Arrow"
+import { Check } from "@/components/icons/Check"
+import { useBooking } from "@/context/BookingContext"
 import { useText } from "@/context/ContentContext"
 import { useLanguage } from "@/context/LanguageContext"
 import "./Teachers.scss"
@@ -10,6 +12,7 @@ export function Teachers() {
   const { content, tx } = useText()
   const { t } = useLanguage()
   const teachers = content.teachers
+  const people = teachers.people.filter((person) => person.name.trim() !== "")
   const scrollerRef = useRef<HTMLDivElement>(null)
   const [atStart, setAtStart] = useState(true)
   const [atEnd, setAtEnd] = useState(false)
@@ -30,7 +33,7 @@ export function Teachers() {
       scroller.removeEventListener("scroll", update)
       window.removeEventListener("resize", update)
     }
-  }, [teachers.people.length])
+  }, [people.length])
 
   function scrollByCard(direction: -1 | 1) {
     const scroller = scrollerRef.current
@@ -55,33 +58,35 @@ export function Teachers() {
         </h2>
         <p className="teachers-intro">{tx(teachers.intro)}</p>
       </div>
-      <div className="teachers-nav">
-        <button
-          type="button"
-          className="is-prev"
-          aria-label={t("Forrige underviser", "Previous teacher")}
-          onClick={() => scrollByCard(-1)}
-          disabled={atStart}
-        >
-          <Arrow />
-        </button>
-        <button
-          type="button"
-          aria-label={t("Næste underviser", "Next teacher")}
-          onClick={() => scrollByCard(1)}
-          disabled={atEnd}
-        >
-          <Arrow />
-        </button>
-      </div>
+      {people.length > 1 && (
+        <div className="teachers-nav">
+          <button
+            type="button"
+            className="is-prev"
+            aria-label={t("Forrige underviser", "Previous teacher")}
+            onClick={() => scrollByCard(-1)}
+            disabled={atStart}
+          >
+            <Arrow />
+          </button>
+          <button
+            type="button"
+            aria-label={t("Næste underviser", "Next teacher")}
+            onClick={() => scrollByCard(1)}
+            disabled={atEnd}
+          >
+            <Arrow />
+          </button>
+        </div>
+      )}
       <div
         className="teachers-track"
         ref={scrollerRef}
         tabIndex={0}
         aria-label={t("Undervisere", "Teachers")}
       >
-        {teachers.people.map((person, index) => (
-          <article key={person.name}>
+        {people.map((person, index) => (
+          <article key={`${person.name}-${index}`}>
             <TeacherPortrait person={person} index={index} />
             <p className="teacher-instrument">{tx(person.instrument)}</p>
             <h3>{person.name}</h3>
@@ -104,6 +109,40 @@ export function Teachers() {
         ))}
       </div>
       <p className="teachers-note">{tx(teachers.note)}</p>
+    </section>
+  )
+}
+
+export function GroupClass() {
+  const { content, tx } = useText()
+  const { openBooking } = useBooking()
+  const group = content.pricing.group
+
+  return (
+    <section className="teacher-group">
+      <article className="group-class">
+        <div className="group-mark" aria-hidden="true">
+          2
+        </div>
+        <div>
+          <p className="eyebrow">{tx(group.eyebrow)}</p>
+          <h3>{tx(group.title)}</h3>
+          <p>{tx(group.text)}</p>
+        </div>
+        <div className="group-class-action">
+          <div className="group-class-notes">
+            <p className="offer-note">
+              <Check /> {tx(group.note)}
+            </p>
+            <p className="offer-note">
+              <Check /> {tx(group.noteThree)}
+            </p>
+          </div>
+          <button className="button button-light" onClick={() => openBooking(tx(group.bookingName))}>
+            {tx(group.button)} <Arrow />
+          </button>
+        </div>
+      </article>
     </section>
   )
 }

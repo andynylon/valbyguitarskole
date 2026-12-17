@@ -43,10 +43,14 @@ $student = $signup ? '' : field($payload, 'student', 200);
 $instrument = $signup ? '' : field($payload, 'instrument', 80);
 $recipient = field($payload, 'recipient', 200);
 $greeting = note_field($payload, 'greeting', 500);
+$message = note_field($payload, 'message', 1000);
 $language = field($payload, 'language', 2) === 'en' ? 'en' : 'da';
 $gift = !$signup && gift_is_offer($offer);
+$classSize = booking_class_size($payload, $signup, $gift);
+$offer = booking_with_class($offer, $classSize, $language);
 $newsletter = $signup || (($payload['newsletter'] ?? false) === true);
 $rental = !$signup && (($payload['rental'] ?? false) === true);
+$moms = !$signup && (($payload['moms'] ?? false) === true);
 
 if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || (!$signup && ($offer === '' || $phone === '' || $student === '' || $instrument === '')) || ($gift && $recipient === '')) {
     http_response_code(400);
@@ -64,8 +68,10 @@ $enquiry = [
     'rent_instrument' => $rental,
     'language' => $language,
     'newsletter' => $newsletter,
+    'moms' => $moms,
     'recipient' => $gift ? $recipient : '',
     'greeting' => $gift ? $greeting : '',
+    'message' => $message,
 ];
 
 $saved = false;
@@ -84,24 +90,25 @@ $configFile = dirname(__DIR__, 2) . '/private/mail-config.php';
 $config = is_file($configFile) ? require $configFile : null;
 if (is_array($config) && isset($config['username'], $config['password'], $config['from'], $config['to'])) {
     $subject = $signup ? 'Ny tilmelding til nyhedsbrev' : (($gift ? 'Nyt gavekort: ' : 'Ny forespørgsel: ') . $offer);
-    $body = enquiryMail($gift, $offer, $name, $email, $phone, $student, $instrument, $rental, $recipient, $greeting, $enquiryId, $newsletter);
+    $body = enquiryMail($gift, $offer, $name, $email, $phone, $student, $instrument, $rental, $recipient, $greeting, $enquiryId, $newsletter, $classSize, $message, $moms);
 
     try {
         $from = (string) $config['from'];
         $school = (string) $config['to'];
         $socket = smtpConnect($config);
         try {
-            smtpDeliver($socket, $from, $school, $email, $subject, $body, false, 'text/html');
+            smtpDeliver($socket, $from, $school, $email, $subject, $body, false, 'text/html', mail_parts());
             $mailed = true;
+            $replyInline = [];
             try {
                 if ($signup) {
                     [$replySubject, $replyBody] = newsletterReply($name, $language);
                 } elseif ($gift) {
-                    [$replySubject, $replyBody] = gift_order_reply($name, $student, $recipient, $language, $enquiryId, $newsletter);
+                    [$replySubject, $replyBody, $replyInline] = gift_order_reply($name, $student, $recipient, $language, $enquiryId, $newsletter, $moms);
                 } else {
-                    [$replySubject, $replyBody] = autoReply($name, $offer, $language, $newsletter);
+                    [$replySubject, $replyBody, $replyInline] = autoReply($name, $offer, $language, $newsletter, $moms);
                 }
-                smtpDeliver($socket, $from, $email, $from, $replySubject, $replyBody, true, 'text/html');
+                smtpDeliver($socket, $from, $email, $from, $replySubject, $replyBody, true, 'text/html', mail_parts($replyInline));
             } catch (Throwable $error) {
                 error_log('Booking auto-reply failed: ' . $error->getMessage());
             }
@@ -140,11 +147,14 @@ function enquiryMail(
     string $recipient,
     string $greeting,
     int $enquiryId,
-    bool $newsletter
+    bool $newsletter,
+    int $classSize,
+    string $message,
+    bool $moms = false
 ): string {
     $sans = mail_sans();
-    $labelStyle = 'padding:9px 16px 9px 0;border-bottom:1px solid #eadfcd;font-family:' . $sans . ';font-size:12px;line-height:1.4;letter-spacing:0.04em;text-transform:uppercase;color:#da5944;vertical-align:top;';
-    $valueStyle = 'padding:9px 0;border-bottom:1px solid #eadfcd;font-family:' . $sans . ';font-size:15px;line-height:1.45;color:#18362f;vertical-align:top;';
+    $labelStyle = 'padding:10px 18px 10px 0;border-bottom:1px solid #e3ebe8;font-family:' . $sans . ';font-size:12px;line-height:1.4;letter-spacing:0.04em;text-transform:uppercase;color:#45645c;vertical-align:top;';
+    $valueStyle = 'padding:10px 0;border-bottom:1px solid #e3ebe8;font-family:' . $sans . ';font-size:16px;line-height:1.5;color:#18362f;vertical-align:top;';
     $rows = [
         ['Tilbud', mail_esc($offer)],
         ['Navn', mail_esc($name)],
@@ -156,6 +166,9 @@ function enquiryMail(
     if ($detail !== '') {
         $rows[] = ['Detalje', mail_esc($detail)];
     }
+    if (!$gift && $offer !== 'Nyhedsbrev') {
+        $rows[] = ['Undervisning', booking_class_mail_label($classSize)];
+    }
     if ($instrument !== '') {
         $rows[] = ['Instrument', mail_esc($instrument)];
     }
@@ -163,6 +176,15 @@ function enquiryMail(
         $rows[] = ['Leje', 'Ja'];
     }
     $rows[] = ['Nyhedsbrev', $newsletter ? 'Ja' : 'Nej'];
+    if ($offer !== 'Nyhedsbrev') {
+        $product = $gift ? $detail : $offer;
+        $momsLabel = $moms ? 'Ja' : 'Nej';
+        $arrow = $moms ? mobilepay_price_arrow($product, false) : '';
+        if ($arrow !== '') {
+            $momsLabel .= ' · ' . $arrow;
+        }
+        $rows[] = ['30 år eller derover', mail_esc($momsLabel)];
+    }
     if ($gift) {
         $rows[] = ['Til', mail_esc($recipient)];
         if ($greeting !== '') {
@@ -171,6 +193,9 @@ function enquiryMail(
         if ($enquiryId > 0) {
             $rows[] = ['Reference', mail_esc(gift_reference($enquiryId))];
         }
+    }
+    if ($message !== '') {
+        $rows[] = ['Andet', mail_lines($message, 'margin:0 0 8px;font-family:' . $sans . ';font-size:15px;line-height:1.45;color:#18362f;')];
     }
 
     $table = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">';
@@ -186,29 +211,32 @@ function enquiryMail(
     return mail_shell('da', mail_card(mail_brand() . $heading . $table));
 }
 
-function autoReply(string $name, string $offer, string $language, bool $newsletter): array
+function autoReply(string $name, string $offer, string $language, bool $newsletter, bool $moms = false): array
 {
     $safeName = mail_esc($name);
     $safeOffer = mail_esc($offer);
-    if ($language === 'en') {
+    $english = $language === 'en';
+    if ($english) {
         $body = mail_brand()
             . mail_p('Hi ' . $safeName . ',')
             . mail_p('Thank you for your message. We have received your enquiry about ' . $safeOffer . ' and will get back to you as soon as we can, within one working day.')
+            . mobilepay_moms_html($offer, $moms, true)
             . ($newsletter ? mail_p('You are also signed up for the newsletter.') : '')
             . mail_p('We look forward to playing with you.')
             . mail_signoff(true);
 
-        return ['We have received your enquiry', mail_shell('en', mail_card($body))];
+        return ['We have received your enquiry', mail_shell('en', mail_card($body)), []];
     }
 
     $body = mail_brand()
         . mail_p('Hej ' . $safeName . ',')
         . mail_p('Tak for din besked. Vi har modtaget din forespørgsel om ' . $safeOffer . ' og vender tilbage hurtigst muligt, senest inden for én hverdag.')
+        . mobilepay_moms_html($offer, $moms, false)
         . ($newsletter ? mail_p('Du er også tilmeldt nyhedsbrevet.') : '')
         . mail_p('Vi glæder os til at spille med dig.')
         . mail_signoff(false);
 
-    return ['Vi har modtaget din forespørgsel', mail_shell('da', mail_card($body))];
+    return ['Vi har modtaget din forespørgsel', mail_shell('da', mail_card($body)), []];
 }
 
 function newsletterReply(string $name, string $language): array
@@ -229,6 +257,71 @@ function newsletterReply(string $name, string $language): array
         . mail_signoff(false);
 
     return ['Du er tilmeldt nyhedsbrevet', mail_shell('da', mail_card($body))];
+}
+
+function booking_class_size(array $payload, bool $signup, bool $gift): int
+{
+    if ($signup || $gift) {
+        return 1;
+    }
+    $size = (int) ($payload['classSize'] ?? 1);
+
+    return $size === 2 || $size === 3 ? $size : 1;
+}
+
+function booking_class_mail_label(int $classSize): string
+{
+    if ($classSize === 3) {
+        return 'Hold på tre · 60 min.';
+    }
+    if ($classSize === 2) {
+        return 'Hold på to · 45 min.';
+    }
+
+    return 'Enkeltundervisning';
+}
+
+function booking_class_label(int $classSize, string $language): string
+{
+    if ($classSize === 3) {
+        return $language === 'en' ? 'Group of three' : 'Hold på tre';
+    }
+    if ($classSize === 2) {
+        return $language === 'en' ? 'Group of two' : 'Hold på to';
+    }
+
+    return $language === 'en' ? 'One-to-one' : 'Enkeltundervisning';
+}
+
+function booking_strip_group(string $offer): string
+{
+    $trimmed = preg_replace(
+        '/(?:^|\s*·\s*)(hold på (to|tre|fire)|group of (two|three)|group class of four)\s*$/iu',
+        '',
+        $offer
+    );
+
+    return trim(is_string($trimmed) ? $trimmed : $offer);
+}
+
+function booking_with_class(string $offer, int $classSize, string $language): string
+{
+    $base = booking_strip_group($offer);
+    if ($classSize === 1) {
+        if ($base === $offer) {
+            return $offer;
+        }
+        if ($base === '') {
+            return booking_class_label(1, $language);
+        }
+
+        return $base;
+    }
+    if ($base === '') {
+        return booking_class_label($classSize, $language);
+    }
+
+    return $base . ' · ' . booking_class_label($classSize, $language);
 }
 
 function field(array $payload, string $key, int $max): string
