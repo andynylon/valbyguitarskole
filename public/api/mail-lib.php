@@ -237,39 +237,17 @@ function mail_signature_bytes(): string
     if ($bytes !== null) {
         return $bytes;
     }
-    $path = dirname(__DIR__, 2) . '/public/logos/email-signature-600x160.png';
-    $loaded = is_file($path) ? file_get_contents($path) : false;
-    $bytes = is_string($loaded) ? $loaded : '';
+    $root = dirname(__DIR__, 2) . '/public/logos/';
+    $bytes = '';
+    foreach (['logo-forest-transparent-1800x480.png', 'email-signature-600x160.png'] as $name) {
+        $loaded = is_file($root . $name) ? file_get_contents($root . $name) : false;
+        if (is_string($loaded) && $loaded !== '') {
+            $bytes = $loaded;
+            break;
+        }
+    }
 
     return $bytes;
-}
-
-function mail_circle_png(): string
-{
-    static $png = null;
-    if ($png !== null) {
-        return $png;
-    }
-    $png = '';
-    if (!function_exists('imagecreatetruecolor')) {
-        return $png;
-    }
-    $size = 336;
-    $image = imagecreatetruecolor($size, $size);
-    if ($image === false) {
-        return $png;
-    }
-    imagealphablending($image, false);
-    imagesavealpha($image, true);
-    $clear = imagecolorallocatealpha($image, 0, 0, 0, 127);
-    imagefilledrectangle($image, 0, 0, $size, $size, $clear);
-    $coral = imagecolorallocatealpha($image, 239, 107, 81, 0);
-    imagefilledellipse($image, intdiv($size, 2), intdiv($size, 2), $size - 1, $size - 1, $coral);
-    ob_start();
-    imagepng($image);
-    $png = (string) ob_get_clean();
-
-    return $png;
 }
 
 function mail_parts(array $extra = []): array
@@ -278,10 +256,6 @@ function mail_parts(array $extra = []): array
     $signature = mail_signature_bytes();
     if ($signature !== '') {
         $parts[] = ['cid' => 'email-signature', 'data' => $signature];
-    }
-    $circle = mail_circle_png();
-    if ($circle !== '') {
-        $parts[] = ['cid' => 'sun-circle', 'data' => $circle];
     }
     foreach ($extra as $part) {
         if (is_array($part)) {
@@ -292,18 +266,15 @@ function mail_parts(array $extra = []): array
     return $parts;
 }
 
-function mail_shell(string $lang, string $inner, bool $ornament = true): string
+function mail_shell(string $lang, string $inner): string
 {
     $lang = $lang === 'en' ? 'en' : 'da';
     $sans = mail_sans();
-    $circle = !$ornament || mail_circle_png() === ''
+    $logo = mail_signature_bytes() === ''
         ? ''
-        : '<tr><td align="right" style="padding:0 0 28px;line-height:0;font-size:0;">'
-            . '<img src="cid:sun-circle" width="168" height="168" alt="" style="display:block;width:168px;height:168px;border:0;">'
+        : '<tr><td style="padding:0 0 32px;line-height:0;font-size:0;">'
+            . '<img src="cid:email-signature" width="210" height="56" alt="Valby Guitarskole" style="display:block;width:210px;max-width:70%;height:auto;border:0;">'
             . '</td></tr>';
-    $signature = mail_signature_bytes() === ''
-        ? ''
-        : '<img src="cid:email-signature" width="280" height="75" alt="Valby Guitarskole" style="display:block;width:280px;max-width:100%;height:auto;border:0;">';
 
     return '<!DOCTYPE html><html lang="' . $lang . '"><head>'
         . '<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">'
@@ -318,11 +289,10 @@ function mail_shell(string $lang, string $inner, bool $ornament = true): string
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;margin:0;padding:0;">'
         . '<tr><td align="center" style="padding:40px 28px 48px;">'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" align="center" style="max-width:640px;margin-left:auto;margin-right:auto;">'
-        . $circle
+        . $logo
         . '<tr><td style="font-family:' . $sans . ';color:#18362f;">' . $inner . '</td></tr>'
-        . '<tr><td style="padding-top:36px;border-top:1px solid #e3ebe8;">'
-        . $signature
-        . '<p style="margin:18px 0 0;font-family:' . $sans . ';font-size:14px;line-height:1.6;color:#45645c;">'
+        . '<tr><td style="padding-top:28px;border-top:1px solid #e4e4e4;">'
+        . '<p style="margin:0;font-family:' . $sans . ';font-size:14px;line-height:1.6;color:#4f4f4f;">'
         . '<a href="mailto:hej@valbyguitarskole.dk" style="color:#173f37;text-decoration:none;">hej@valbyguitarskole.dk</a><br>'
         . '<a href="tel:+4542630966" style="color:#173f37;text-decoration:none;">+45 42 63 09 66</a>'
         . '</p></td></tr>'
@@ -369,5 +339,6 @@ function mail_signoff(bool $english): string
 {
     $closing = $english ? 'Kind regards' : 'Venlig hilsen';
 
-    return '<p style="margin:32px 0 0;font-family:' . mail_sans() . ';font-size:16px;line-height:1.6;color:#18362f;">' . $closing . '</p>';
+    return '<p style="margin:32px 0 0;font-family:' . mail_sans() . ';font-size:16px;line-height:1.6;color:#1a1a1a;">'
+        . $closing . '<br>Anders Nilou,<br>Valby Guitarskole</p>';
 }

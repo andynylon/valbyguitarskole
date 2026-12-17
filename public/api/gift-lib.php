@@ -129,129 +129,9 @@ function gift_present(array $card): array
     ];
 }
 
-function gift_pin_curves(): array
+function gift_cvr(): string
 {
-    return [
-        [[21.0, 3.0], [12.3, 3.0], [6.0, 10.2], [6.0, 19.6]],
-        [[6.0, 19.6], [6.0, 30.0], [15.5, 38.0], [21.0, 39.0]],
-        [[21.0, 39.0], [26.5, 38.0], [36.0, 30.0], [36.0, 19.6]],
-        [[36.0, 19.6], [36.0, 10.2], [29.7, 3.0], [21.0, 3.0]],
-    ];
-}
-
-function gift_pin_svg(): string
-{
-    return '<svg class="pin" viewBox="0 0 42 42" width="52" height="52" aria-hidden="true" focusable="false">'
-        . '<path d="M21 3C12.3 3 6 10.2 6 19.6 6 30 15.5 38 21 39c5.5-1 15-9 15-19.4C36 10.2 29.7 3 21 3Z" fill="none" stroke="#173f37" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>'
-        . '<circle cx="21" cy="17.5" r="6.5" fill="none" stroke="#173f37" stroke-width="1.35"/>'
-        . '</svg>';
-}
-
-function gift_pin_png(): string
-{
-    static $png = null;
-    if ($png !== null) {
-        return $png;
-    }
-    $png = '';
-    if (!function_exists('imagecreatetruecolor')) {
-        return $png;
-    }
-
-    $size = 312;
-    $image = imagecreatetruecolor($size, $size);
-    if ($image === false) {
-        return $png;
-    }
-    $white = imagecolorallocate($image, 255, 255, 255);
-    if ($white === false) {
-        return $png;
-    }
-    imagefilledrectangle($image, 0, 0, $size, $size, $white);
-    imagealphablending($image, false);
-
-    $pad = 22.0;
-    $unit = ($size - 2 * $pad) / 42;
-    $segments = [];
-    $add = static function (float $x1, float $y1, float $x2, float $y2) use (&$segments, $pad, $unit): void {
-        $segments[] = [$pad + $x1 * $unit, $pad + $y1 * $unit, $pad + $x2 * $unit, $pad + $y2 * $unit];
-    };
-    $bezier = static function (float $t, array $curve): array {
-        $u = 1 - $t;
-
-        return [
-            $u * $u * $u * $curve[0][0] + 3 * $u * $u * $t * $curve[1][0] + 3 * $u * $t * $t * $curve[2][0] + $t * $t * $t * $curve[3][0],
-            $u * $u * $u * $curve[0][1] + 3 * $u * $u * $t * $curve[1][1] + 3 * $u * $t * $t * $curve[2][1] + $t * $t * $t * $curve[3][1],
-        ];
-    };
-    foreach (gift_pin_curves() as $curve) {
-        $previous = $bezier(0, $curve);
-        for ($step = 1; $step <= 56; $step++) {
-            $next = $bezier($step / 56, $curve);
-            $add($previous[0], $previous[1], $next[0], $next[1]);
-            $previous = $next;
-        }
-    }
-    $previous = null;
-    for ($step = 0; $step <= 120; $step++) {
-        $angle = 2 * M_PI * $step / 120;
-        $point = [21 + 6.5 * cos($angle), 17.5 + 6.5 * sin($angle)];
-        if ($previous !== null) {
-            $add($previous[0], $previous[1], $point[0], $point[1]);
-        }
-        $previous = $point;
-    }
-
-    $radius = 4.6;
-    $reach = $radius + 1.3;
-    $nearest = array_fill(0, $size * $size, $reach + 2);
-    foreach ($segments as $segment) {
-        [$x1, $y1, $x2, $y2] = $segment;
-        $minX = max(0, (int) floor(min($x1, $x2) - $reach));
-        $maxX = min($size - 1, (int) ceil(max($x1, $x2) + $reach));
-        $minY = max(0, (int) floor(min($y1, $y2) - $reach));
-        $maxY = min($size - 1, (int) ceil(max($y1, $y2) + $reach));
-        $dx = $x2 - $x1;
-        $dy = $y2 - $y1;
-        $length = $dx * $dx + $dy * $dy;
-        for ($y = $minY; $y <= $maxY; $y++) {
-            for ($x = $minX; $x <= $maxX; $x++) {
-                $px = $x + 0.5;
-                $py = $y + 0.5;
-                $t = $length > 0 ? (($px - $x1) * $dx + ($py - $y1) * $dy) / $length : 0.0;
-                $t = max(0.0, min(1.0, $t));
-                $ex = $px - ($x1 + $t * $dx);
-                $ey = $py - ($y1 + $t * $dy);
-                $distance = sqrt($ex * $ex + $ey * $ey);
-                $index = $y * $size + $x;
-                if ($distance < $nearest[$index]) {
-                    $nearest[$index] = $distance;
-                }
-            }
-        }
-    }
-
-    for ($index = 0, $count = $size * $size; $index < $count; $index++) {
-        $distance = $nearest[$index];
-        if ($distance >= $reach) {
-            continue;
-        }
-        $coverage = $distance <= $radius - 1.1 ? 1.0 : max(0.0, ($reach - $distance) / ($reach - ($radius - 1.1)));
-        $red = (int) round(255 + (23 - 255) * $coverage);
-        $green = (int) round(255 + (63 - 255) * $coverage);
-        $blue = (int) round(255 + (55 - 255) * $coverage);
-        $color = imagecolorallocate($image, $red, $green, $blue);
-        if ($color === false) {
-            continue;
-        }
-        imagesetpixel($image, $index % $size, intdiv($index, $size), $color);
-    }
-
-    ob_start();
-    imagepng($image);
-    $png = (string) ob_get_clean();
-
-    return $png;
+    return '34159718';
 }
 
 function gift_payment_lines(): array
@@ -329,6 +209,7 @@ function gift_order_reply(string $name, string $amount, string $recipient, strin
     } else {
         $body .= mail_p($fallback);
     }
+    $body .= mail_p('CVR ' . gift_cvr());
     $body .= mobilepay_moms_html($amount, $moms, $english);
     if ($newsletterLine !== '') {
         $body .= mail_p($newsletterLine);
@@ -410,7 +291,7 @@ function gift_buyer_message(array $card): array
     $pdfUrl = gift_pdf_url($view['code']);
     $sans = mail_sans();
     $serif = mail_serif();
-    $pin = gift_pin_png();
+    $logo = mail_signature_bytes();
     $preview = array_values(array_filter([
         $view['price'],
         $view['course'],
@@ -421,11 +302,12 @@ function gift_buyer_message(array $card): array
     if ($view['used']) {
         $cardInner .= gift_mail_center(mail_esc($text['used']), $sans, '11px', '1.4', '#4f4f4f', '0', 'normal');
     }
-    if ($pin !== '') {
-        $cardInner .= gift_mail_mark();
+    if ($logo !== '') {
+        $cardInner .= '<p style="margin:0;text-align:center;line-height:0;font-size:0;"><img src="cid:email-signature" width="240" height="64" alt="Valby Guitarskole" style="display:inline-block;width:240px;max-width:88%;height:auto;border:0;"></p>';
+    } else {
+        $cardInner .= gift_mail_center('VALBY GUITARSKOLE', $sans, '11px', '1.2', '#1a1a1a', '0', 'normal', '0.28em');
     }
-    $cardInner .= gift_mail_center('VALBY GUITARSKOLE', $sans, '11px', '1.2', '#1a1a1a', '16px 0 0', 'normal', '0.28em');
-    $cardInner .= gift_mail_rule(16);
+    $cardInner .= gift_mail_rule(18);
     $cardInner .= gift_mail_center(mail_esc($text['title']), $serif, '46px', '1', '#1a1a1a', '18px 0 0', 'italic');
     if ($view['price'] !== '') {
         $cardInner .= gift_mail_center(mail_esc($view['price']), $serif, '30px', '1.15', '#1a1a1a', '22px 0 0', 'normal');
@@ -474,13 +356,9 @@ function gift_buyer_message(array $card): array
     if ($signature !== '') {
         $inline[] = ['cid' => 'email-signature', 'data' => $signature];
     }
-    if ($pin !== '') {
-        $inline[] = ['cid' => 'gift-pin', 'data' => $pin];
-    }
-
     return [
         'subject' => $text['subject'],
-        'html' => mail_shell($english ? 'en' : 'da', $body, false),
+        'html' => mail_shell($english ? 'en' : 'da', $body),
         'inline' => $inline,
         'attachments' => [[
             'filename' => gift_pdf_filename($card),
@@ -501,20 +379,6 @@ function gift_mail_rule(int $marginTop): string
 {
     return '<table role="presentation" align="center" width="72" cellpadding="0" cellspacing="0" border="0" style="margin:' . $marginTop . 'px auto 0;">'
         . '<tr><td height="1" bgcolor="#1a1a1a" style="font-size:0;line-height:0;height:1px;background-color:#1a1a1a;">&nbsp;</td></tr></table>';
-}
-
-function gift_mail_mark(): string
-{
-    $hair = '<table role="presentation" width="48" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#1a1a1a" style="font-size:0;line-height:0;height:1px;background-color:#1a1a1a;">&nbsp;</td></tr></table>';
-
-    return '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">'
-        . '<tr>'
-        . '<td width="48" valign="top" style="padding-top:20px;">' . $hair . '</td>'
-        . '<td width="16">&nbsp;</td>'
-        . '<td valign="middle"><img src="cid:gift-pin" width="52" height="52" alt="" style="display:block;width:52px;height:52px;border:0;"></td>'
-        . '<td width="16">&nbsp;</td>'
-        . '<td width="48" valign="top" style="padding-top:20px;">' . $hair . '</td>'
-        . '</tr></table>';
 }
 
 function gift_send(array $card): void
