@@ -48,18 +48,8 @@ function gift_card_document(?array $card): string
       letter-spacing: 0.04em;
       color: #4f4f4f;
     }
-    .mark { display: flex; align-items: center; justify-content: center; gap: 18px; }
-    .pin { display: block; width: 52px; height: 52px; }
-    .hair { width: 56px; border-top: 1px solid #1a1a1a; transform: translateY(-8px); }
-    .school {
-      margin: 18px 0 0;
-      padding-left: 0.32em;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-    }
-    .rule { width: 72px; margin: 16px auto 0; border-top: 1px solid #1a1a1a; }
+    .logo { display: block; width: min(280px, 86%); height: auto; margin: 0 auto; }
+    .rule { width: 72px; margin: 20px auto 0; border-top: 1px solid #1a1a1a; }
     h1 {
       margin: 18px 0 0;
       font-family: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
@@ -161,7 +151,6 @@ function gift_card_document(?array $card): string
     @media (max-width: 560px) {
       main { width: min(100% - 28px, 640px); margin: 28px auto 48px; }
       .frame { padding: 32px 18px 28px; }
-      .hair { width: 28px; }
       .greeting { font-size: 18px; }
     }
     @page { size: A4 portrait; margin: 14mm; }
@@ -170,7 +159,7 @@ function gift_card_document(?array $card): string
       main { width: min(180mm, 100%); margin: 0 auto; }
       .sheet, .frame { break-inside: avoid; page-break-inside: avoid; }
       .actions { display: none !important; }
-      .pin { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .logo { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     }
   </style>
 </head>
@@ -188,12 +177,7 @@ function gift_card_document(?array $card): string
         <?php if ($view['used']): ?>
           <p class="used"><?= htmlspecialchars($text['used'], ENT_QUOTES, 'UTF-8') ?></p>
         <?php endif; ?>
-        <div class="mark">
-          <span class="hair" aria-hidden="true"></span>
-          <?= gift_pin_svg() ?>
-          <span class="hair" aria-hidden="true"></span>
-        </div>
-        <p class="school">Valby Guitarskole</p>
+        <img class="logo" src="/logos/logo-forest-transparent-1800x480.png" width="1800" height="480" alt="Valby Guitarskole">
         <div class="rule" aria-hidden="true"></div>
         <h1><?= htmlspecialchars($text['title'], ENT_QUOTES, 'UTF-8') ?></h1>
         <?php if ($view['price'] !== ''): ?>

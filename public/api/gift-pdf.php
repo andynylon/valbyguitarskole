@@ -4,6 +4,7 @@ declare(strict_types=1);
 function gift_pdf(array $card): string
 {
     $view = gift_present($card);
+    $logo = gift_logo_raster();
     $pageWidth = 595.28;
     $pageHeight = 841.89;
     $center = $pageWidth / 2;
@@ -15,7 +16,7 @@ function gift_pdf(array $card): string
     $greetingLead = 20.0;
     $blocks = [];
     do {
-        $blocks = gift_pdf_blocks($view, $measure, $greetingSize, $greetingLead);
+        $blocks = gift_pdf_blocks($view, $measure, $greetingSize, $greetingLead, $logo);
         $height = gift_pdf_stack_height($blocks);
         if ($height <= $room || $greetingSize <= 10) {
             break;
@@ -30,21 +31,25 @@ function gift_pdf(array $card): string
     $stream = gift_pdf_paper($pageWidth, $pageHeight) . gift_pdf_frame($pageWidth, $pageHeight) . gift_pdf_draw($blocks, $center, $cursor);
     $title = ($view['english'] ? 'Gift card' : 'Gavekort') . ' - Valby Guitarskole';
 
+    $xobject = $logo === null ? '' : ' /XObject << /Im1 9 0 R >>';
     $objects = [
         '<< /Type /Catalog /Pages 3 0 R >>',
         '<< /Title ' . gift_pdf_literal(gift_pdf_win($title)) . ' /Author (Valby Guitarskole) /Producer (Valby Guitarskole) >>',
         '<< /Type /Pages /Kids [4 0 R] /Count 1 >>',
-        '<< /Type /Page /Parent 3 0 R /MediaBox [0 0 ' . gift_pdf_num($pageWidth) . ' ' . gift_pdf_num($pageHeight) . '] /Contents 5 0 R /Resources << /Font << /F1 6 0 R /F2 7 0 R /F3 8 0 R >> >> >>',
+        '<< /Type /Page /Parent 3 0 R /MediaBox [0 0 ' . gift_pdf_num($pageWidth) . ' ' . gift_pdf_num($pageHeight) . '] /Contents 5 0 R /Resources << /Font << /F1 6 0 R /F2 7 0 R /F3 8 0 R >>' . $xobject . ' >> >>',
         gift_pdf_stream($stream),
         '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>',
         '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>',
         '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
     ];
+    if ($logo !== null) {
+        $objects[] = gift_pdf_image($logo);
+    }
 
     return gift_pdf_pack($objects);
 }
 
-function gift_pdf_blocks(array $view, float $measure, float $greetingSize, float $greetingLead): array
+function gift_pdf_blocks(array $view, float $measure, float $greetingSize, float $greetingLead, ?array $logo): array
 {
     $text = $view['text'];
     $blocks = [];
@@ -61,10 +66,15 @@ function gift_pdf_blocks(array $view, float $measure, float $greetingSize, float
         $lines($text['used'], 'helvetica', 9, 13, $measure, true);
         $add(['type' => 'gap', 'h' => 16]);
     }
-    $add(['type' => 'pin', 'h' => 54]);
-    $add(['type' => 'gap', 'h' => 14]);
-    $add(['type' => 'text', 'h' => 13, 'font' => 'helvetica', 'size' => 8.5, 'text' => 'VALBY GUITARSKOLE', 'track' => 2.15, 'muted' => false]);
-    $add(['type' => 'gap', 'h' => 12]);
+    if ($logo !== null) {
+        $logoW = 236.0;
+        $logoH = $logoW * ($logo['h'] / $logo['w']);
+        $add(['type' => 'logo', 'h' => $logoH, 'w' => $logoW]);
+        $add(['type' => 'gap', 'h' => 16]);
+    } else {
+        $add(['type' => 'text', 'h' => 14, 'font' => 'helvetica', 'size' => 9, 'text' => 'VALBY GUITARSKOLE', 'track' => 2.1, 'muted' => false]);
+        $add(['type' => 'gap', 'h' => 12]);
+    }
     $add(['type' => 'rule', 'h' => 1, 'w' => 72]);
     $add(['type' => 'gap', 'h' => 20]);
 
@@ -147,8 +157,12 @@ function gift_pdf_draw(array $blocks, float $center, float $cursor): string
             $out .= "0.102 0.102 0.102 RG\n0.7 w\n0 J\n"
                 . gift_pdf_num($center - $half) . ' ' . gift_pdf_num($y) . ' m '
                 . gift_pdf_num($center + $half) . ' ' . gift_pdf_num($y) . " l S\n";
-        } elseif ($type === 'pin') {
-            $out .= gift_pdf_mark($center, $top - 3, 46);
+        } elseif ($type === 'logo') {
+            $width = (float) $block['w'];
+            $height = (float) $block['h'];
+            $out .= "q\n"
+                . gift_pdf_num($width) . ' 0 0 ' . gift_pdf_num($height) . ' '
+                . gift_pdf_num($center - $width / 2) . ' ' . gift_pdf_num($bottom) . " cm\n/Im1 Do\nQ\n";
         }
         $cursor = $bottom;
     }
@@ -172,39 +186,59 @@ function gift_pdf_frame(float $width, float $height): string
         . gift_pdf_num($inner) . ' ' . gift_pdf_num($inner) . ' ' . gift_pdf_num($width - $inner * 2) . ' ' . gift_pdf_num($height - $inner * 2) . " re S\n";
 }
 
-function gift_pdf_mark(float $center, float $top, float $height): string
+function gift_logo_raster(): ?array
 {
-    $scale = $height / 42;
-    $originX = $center - 21 * $scale;
-    $point = static function (float $x, float $y) use ($originX, $top, $scale): string {
-        return gift_pdf_num($originX + $x * $scale) . ' ' . gift_pdf_num($top - $y * $scale);
-    };
-    $curve = static function (array $segment) use ($point): string {
-        return $point($segment[1][0], $segment[1][1]) . ' ' . $point($segment[2][0], $segment[2][1]) . ' ' . $point($segment[3][0], $segment[3][1]) . " c\n";
-    };
-
-    $curves = gift_pin_curves();
-    $path = $point($curves[0][0][0], $curves[0][0][1]) . " m\n";
-    foreach ($curves as $segment) {
-        $path .= $curve($segment);
+    if (!function_exists('imagecreatefrompng') || !function_exists('imagecreatetruecolor')) {
+        return null;
+    }
+    $path = dirname(__DIR__, 2) . '/public/logos/logo-forest-transparent-1800x480.png';
+    if (!is_file($path)) {
+        return null;
+    }
+    $source = imagecreatefrompng($path);
+    if ($source === false) {
+        return null;
+    }
+    $sourceWidth = imagesx($source);
+    $sourceHeight = imagesy($source);
+    if ($sourceWidth < 1 || $sourceHeight < 1) {
+        return null;
+    }
+    $width = 900;
+    $height = max(1, (int) round($width * $sourceHeight / $sourceWidth));
+    $image = imagecreatetruecolor($width, $height);
+    if ($image === false) {
+        return null;
+    }
+    $white = imagecolorallocate($image, 255, 255, 255);
+    if ($white === false) {
+        return null;
+    }
+    imagealphablending($image, true);
+    imagefilledrectangle($image, 0, 0, $width, $height, $white);
+    imagecopyresampled($image, $source, 0, 0, 0, 0, $width, $height, $sourceWidth, $sourceHeight);
+    $rgb = '';
+    for ($y = 0; $y < $height; $y++) {
+        for ($x = 0; $x < $width; $x++) {
+            $color = imagecolorat($image, $x, $y);
+            $rgb .= chr(($color >> 16) & 255) . chr(($color >> 8) & 255) . chr($color & 255);
+        }
     }
 
-    $cx = 21.0;
-    $cy = 17.5;
-    $radius = 6.5;
-    $kappa = 0.5522847498;
-    $path .= $point($cx - $radius, $cy) . " m\n";
-    $path .= $point($cx - $radius, $cy + $kappa * $radius) . ' ' . $point($cx - $kappa * $radius, $cy + $radius) . ' ' . $point($cx, $cy + $radius) . " c\n";
-    $path .= $point($cx + $kappa * $radius, $cy + $radius) . ' ' . $point($cx + $radius, $cy + $kappa * $radius) . ' ' . $point($cx + $radius, $cy) . " c\n";
-    $path .= $point($cx + $radius, $cy - $kappa * $radius) . ' ' . $point($cx + $kappa * $radius, $cy - $radius) . ' ' . $point($cx, $cy - $radius) . " c\n";
-    $path .= $point($cx - $kappa * $radius, $cy - $radius) . ' ' . $point($cx - $radius, $cy - $kappa * $radius) . ' ' . $point($cx - $radius, $cy) . " c\n";
+    return ['w' => $width, 'h' => $height, 'rgb' => $rgb];
+}
 
-    $hairY = $top - ($cy / 42) * $height;
-    $hair = "0.102 0.102 0.102 RG\n0.7 w\n0 J\n"
-        . gift_pdf_num($center - 108) . ' ' . gift_pdf_num($hairY) . ' m ' . gift_pdf_num($center - 40) . ' ' . gift_pdf_num($hairY) . " l S\n"
-        . gift_pdf_num($center + 40) . ' ' . gift_pdf_num($hairY) . ' m ' . gift_pdf_num($center + 108) . ' ' . gift_pdf_num($hairY) . " l S\n";
+function gift_pdf_image(array $logo): string
+{
+    $compressed = gzcompress($logo['rgb'], 6);
+    $data = is_string($compressed) ? $compressed : $logo['rgb'];
+    $filter = is_string($compressed) ? ' /Filter /FlateDecode' : '';
 
-    return $hair . "0.09 0.247 0.216 RG\n" . gift_pdf_num(1.25 * $scale) . " w\n1 J\n1 j\n" . $path . "S\n";
+    return '<< /Type /XObject /Subtype /Image /Width ' . (int) $logo['w']
+        . ' /Height ' . (int) $logo['h']
+        . ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Interpolate true'
+        . $filter
+        . ' /Length ' . strlen($data) . " >>\nstream\n" . $data . "\nendstream";
 }
 
 function gift_pdf_text(float $center, float $baseline, string $font, float $size, string $text, float $track, bool $muted): string
