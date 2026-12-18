@@ -46,11 +46,18 @@ function mobilepay_product_slug(string $offer): string
 
 function mobilepay_price_arrow(string $offer, bool $english): string
 {
+    $ore = mobilepay_price_ore($offer);
+    if ($ore !== null) {
+        $withVat = intdiv($ore * 5, 4);
+
+        return mobilepay_format_ore($ore, $english) . ' → ' . mobilepay_format_ore($withVat, $english);
+    }
+
     $prices = [
         'proevetime' => ['300 kr. → 375 kr.', 'DKK 300 → DKK 375'],
         '5-lektioner' => ['1.500 kr. → 1.875 kr.', 'DKK 1,500 → DKK 1,875'],
-        '10-lektioner' => ['2.850 kr. → 3.562,50 kr.', 'DKK 2,850 → DKK 3,562.50'],
-        'halvt-aar' => ['5.650 kr. → 7.062,50 kr.', 'DKK 5,650 → DKK 7,062.50'],
+        '10-lektioner' => ['2.750 kr. → 3.437,50 kr.', 'DKK 2,750 → DKK 3,437.50'],
+        'halvt-aar' => ['5.100 kr. → 6.375 kr.', 'DKK 5,100 → DKK 6,375'],
         'proevetime-kampagne' => ['150 kr. → 187,50 kr.', 'DKK 150 → DKK 187.50'],
     ];
     $slug = mobilepay_product_slug($offer);
@@ -59,6 +66,39 @@ function mobilepay_price_arrow(string $offer, bool $english): string
     }
 
     return $prices[$slug][$english ? 1 : 0];
+}
+
+function mobilepay_price_ore(string $offer): ?int
+{
+    if (preg_match('/DKK\s*(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?)/i', $offer, $match) === 1) {
+        return mobilepay_decimal_ore(str_replace(',', '', $match[1]), '.');
+    }
+    if (preg_match('/(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?)\s*kr/iu', $offer, $match) === 1) {
+        return mobilepay_decimal_ore(str_replace('.', '', $match[1]), ',');
+    }
+
+    return null;
+}
+
+function mobilepay_decimal_ore(string $number, string $decimal): int
+{
+    $parts = explode($decimal, $number, 2);
+    $whole = (int) ($parts[0] ?? '0');
+    $fraction = str_pad(substr($parts[1] ?? '', 0, 2), 2, '0');
+
+    return $whole * 100 + (int) $fraction;
+}
+
+function mobilepay_format_ore(int $ore, bool $english): string
+{
+    $kroner = intdiv($ore, 100);
+    $rest = $ore % 100;
+    $grouped = number_format($kroner, 0, '', $english ? ',' : '.');
+    if ($english) {
+        return $rest === 0 ? 'DKK ' . $grouped : 'DKK ' . $grouped . '.' . str_pad((string) $rest, 2, '0', STR_PAD_LEFT);
+    }
+
+    return $rest === 0 ? $grouped . ' kr.' : $grouped . ',' . str_pad((string) $rest, 2, '0', STR_PAD_LEFT) . ' kr.';
 }
 
 function mobilepay_moms_html(string $offer, bool $moms, bool $english): string

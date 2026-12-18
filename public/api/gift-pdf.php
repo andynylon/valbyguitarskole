@@ -191,7 +191,7 @@ function gift_logo_raster(): ?array
     if (!function_exists('imagecreatefrompng') || !function_exists('imagecreatetruecolor')) {
         return null;
     }
-    $path = dirname(__DIR__, 2) . '/public/logos/logo-forest-transparent-1800x480.png';
+    $path = dirname(__DIR__) . '/logos/logo-forest-transparent-1800x480.png';
     if (!is_file($path)) {
         return null;
     }

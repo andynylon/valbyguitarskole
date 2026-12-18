@@ -237,7 +237,7 @@ function mail_signature_bytes(): string
     if ($bytes !== null) {
         return $bytes;
     }
-    $root = dirname(__DIR__, 2) . '/public/logos/';
+    $root = dirname(__DIR__) . '/logos/';
     $bytes = '';
     foreach (['logo-forest-transparent-1800x480.png', 'email-signature-600x160.png'] as $name) {
         $loaded = is_file($root . $name) ? file_get_contents($root . $name) : false;

@@ -317,7 +317,15 @@ export function BookingModal() {
                       </label>
                     </div>
                     {ageChoice === "yes" && (
-                      <p className="moms-note">{momsNote(giftCard ? studentChoice : (selectedOffer ?? ""), t)}</p>
+                      <p className="moms-note">
+                        {momsNote(
+                          giftCard
+                            ? giftCoursePrice(content, language, studentChoice)
+                            : listedOfferPrice(content, selectedOffer ?? "", language),
+                          giftCard ? studentChoice : (selectedOffer ?? ""),
+                          t,
+                        )}
+                      </p>
                     )}
                   </fieldset>
                   {!giftCard && (
@@ -419,8 +427,13 @@ function giftChoiceName(offer: string, language: "da" | "en") {
   return course?.[language] ?? offer
 }
 
-function momsNote(offer: string, t: (danish: string, english: string) => string) {
-  const price = momsPriceLine(offer)
+function listedOfferPrice(content: { pricing: { offers: { name: { da: string; en: string }; price: { da: string; en: string } }[] } }, offer: string, language: "da" | "en") {
+  const match = content.pricing.offers.find((item) => item.name.da === offer || item.name.en === offer)
+  return match?.price[language] ?? ""
+}
+
+function momsNote(shownPrice: string, offer: string, t: (danish: string, english: string) => string) {
+  const price = vatArrow(shownPrice) ?? momsPriceLine(offer)
   if (!price) {
     return t(
       "25% moms lægges oven i prisen. Det er fradragsberettiget.",
@@ -434,6 +447,41 @@ function momsNote(offer: string, t: (danish: string, english: string) => string)
   )
 }
 
+function vatArrow(priceText: string): { da: string; en: string } | null {
+  const ore = parsePriceOre(priceText)
+  if (ore === null) return null
+  const withVat = Math.round((ore * 5) / 4)
+
+  return {
+    da: `${formatOre(ore, "da")} → ${formatOre(withVat, "da")}`,
+    en: `${formatOre(ore, "en")} → ${formatOre(withVat, "en")}`,
+  }
+}
+
+function parsePriceOre(priceText: string): number | null {
+  const english = priceText.match(/DKK\s*(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?)/i)
+  if (english?.[1]) return decimalToOre(english[1].replace(/,/g, ""), ".")
+  const danish = priceText.match(/(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?)\s*kr/i)
+  if (danish?.[1]) return decimalToOre(danish[1].replace(/\./g, ""), ",")
+  return null
+}
+
+function decimalToOre(number: string, decimal: string): number {
+  const [whole, fraction = ""] = number.split(decimal)
+  const ore = `${fraction}00`.slice(0, 2)
+  return Number(whole) * 100 + Number(ore)
+}
+
+function formatOre(ore: number, language: "da" | "en"): string {
+  const kroner = Math.trunc(ore / 100)
+  const rest = Math.abs(ore % 100)
+  const grouped = String(kroner).replace(/\B(?=(\d{3})+(?!\d))/g, language === "da" ? "." : ",")
+  if (language === "en") {
+    return rest === 0 ? `DKK ${grouped}` : `DKK ${grouped}.${String(rest).padStart(2, "0")}`
+  }
+  return rest === 0 ? `${grouped} kr.` : `${grouped},${String(rest).padStart(2, "0")} kr.`
+}
+
 function momsPriceLine(offer: string) {
   const prices = [
     {
@@ -443,13 +491,13 @@ function momsPriceLine(offer: string) {
     },
     {
       test: (value: string) => /halvt år|six months|\b20\b/i.test(value),
-      da: "5.650 kr. → 7.062,50 kr.",
-      en: "DKK 5,650 → DKK 7,062.50",
+      da: "5.100 kr. → 6.375 kr.",
+      en: "DKK 5,100 → DKK 6,375",
     },
     {
       test: (value: string) => /\b10\b/.test(value),
-      da: "2.850 kr. → 3.562,50 kr.",
-      en: "DKK 2,850 → DKK 3,562.50",
+      da: "2.750 kr. → 3.437,50 kr.",
+      en: "DKK 2,750 → DKK 3,437.50",
     },
     {
       test: (value: string) => /\b5\b/.test(value),
